@@ -1806,7 +1806,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
 <audio id="summaryAudio3" preload="none" playsinline data-src="./audio/summary_3.mp3"></audio>
 <audio id="summaryAudio4" preload="none" playsinline data-src="./audio/summary_4.mp3"></audio>
 <audio id="summaryAudio5" preload="none" playsinline data-src="./audio/summary_5.mp3"></audio>
-<!-- Scene 4 '☀️ 오늘의 점사' 동자 짧은 조언 5종 (상생·비화·설기·극·충 → overallIdx 0~4 와 1:1 대응, 각 25~35초)
+<!-- Scene 4 '☀️ 오늘의 점사' 동자 짧은 조언 5종 (상생·비화·설기·극·충 → overallIdx 0~4 와 1:1 대응, 각 85~95초)
      신년 운세(summary_0..5.mp3, 약 3분)와 구분되어 매일 듣기 부담 없는 짧은 음성입니다. 선택된 상성 1개만 재생 시점에 불러옵니다. -->
 <audio id="dailyAudio0" preload="none" playsinline data-src="./audio/daily_0.mp3"></audio>
 <audio id="dailyAudio1" preload="none" playsinline data-src="./audio/daily_1.mp3"></audio>
@@ -2865,7 +2865,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
 
   /* ---------- Scene 4 댕기 동자 풀이 음성
      · 🎍 신년 운세: 운세 유형 overallIdx 0~5 ↔ summaryEls[0~5] (./audio/summary_{idx}.mp3, 약 3분 20~35초)
-     · ☀️ 오늘의 점사: 상성 5종(상생·비화·설기·극·충) overallIdx 0~4 ↔ dailyEls[0~4] (./audio/daily_{idx}.mp3, 25~35초)
+     · ☀️ 오늘의 점사: 상성 5종(상생·비화·설기·극·충) overallIdx 0~4 ↔ dailyEls[0~4] (./audio/daily_{idx}.mp3, 85~95초)
      · ⏸ 멈춤 = 일시정지, ▶ 계속 듣기 = 멈춘 지점부터 이어 듣기
      · 버튼 옆에 경과/전체 시간(01:23 / 03:30) 표시 ---------- */
   var summaryBtn = $('#summaryBtn');
@@ -3687,7 +3687,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   /* =====================================================
      점사 모드 선택 — ☀️ 오늘의 점사 | 🎍 신년 운세 (Scene 3 한지 입력 폼 맨 위)
      · year  : 기존 4대 신년 운세 + 삼재 + summary_0..5.mp3 (3분 풀이)
-     · daily : 오늘(Asia/Seoul) 60갑자 일진 × 내 띠·생년/생일 오행 상성 → 오늘의 점사 + daily_0..4.mp3 (25~35초)
+     · daily : 오늘(Asia/Seoul) 60갑자 일진 × 내 띠·생년/생일 오행 상성 → 오늘의 점사 + daily_0..4.mp3 (85~95초)
      ===================================================== */
   var MODE_DESC = {
     year: '이름과 태어난 날을 붓으로 적어 주시면, 동자가 새해의 기운을 펼쳐 볼게요.',
