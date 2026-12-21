@@ -415,6 +415,27 @@ body[data-scene="4"] #embers{ opacity:.4; }
   font-size:clamp(11px,2.5vw,13px); letter-spacing:.62em; text-indent:.62em;
   color:rgba(216,178,92,.78); text-shadow:0 1px 6px rgba(0,0,0,.8);
 }
+/* 대문 화면 — 오늘의 일진 패 (매일 자동 계산 · Asia/Seoul) */
+.gate-today{
+  display:inline-flex; flex-direction:column; align-items:center; gap:1px;
+  margin-top:clamp(8px,1.8vh,14px); padding:5px 14px 6px;
+  background:rgba(9,5,4,.5); border:1px solid rgba(216,178,92,.4); border-radius:14px;
+  box-shadow:0 4px 14px rgba(0,0,0,.45), inset 0 0 12px rgba(216,178,92,.08);
+  backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px);
+  animation:todayFadeIn .8s ease .15s both;
+}
+.gate-today-badge{
+  font-family:var(--font-serif); font-size:clamp(10.5px,3vw,13px); font-weight:700;
+  letter-spacing:.05em; color:var(--gold-bright); line-height:1.35;
+  text-shadow:0 1px 5px rgba(0,0,0,.8); white-space:nowrap;
+}
+.gate-today-badge .tb-spark{ color:var(--gold); opacity:.9; margin:0 5px; font-size:.85em; }
+.gate-today-badge .tb-sep{ color:rgba(216,178,92,.6); margin:0 4px; }
+.gate-today-year{
+  font-size:clamp(9.5px,2.55vw,11.5px); letter-spacing:.14em; color:rgba(230,203,146,.74);
+  line-height:1.35; text-shadow:0 1px 4px rgba(0,0,0,.8);
+}
+@keyframes todayFadeIn{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:none; } }
 .gate-cta{ display:flex; flex-direction:column; align-items:center; gap:12px; pointer-events:auto; }
 .btn-gold{
   position:relative; display:inline-flex; align-items:center; justify-content:center; gap:10px;
@@ -611,9 +632,37 @@ body[data-scene="4"] #embers{ opacity:.4; }
 .shrine-ui{
   position:relative; z-index:5; width:100%; transition:opacity .55s ease;
   min-height:100vh; min-height:100dvh;
-  display:flex; flex-direction:column; justify-content:flex-end;
+  display:flex; flex-direction:column; justify-content:space-between; align-items:center;
   padding-bottom:calc(env(safe-area-inset-bottom,0px) + clamp(10px,2.4vh,24px));
   pointer-events:none;
+}
+/* 법당 상단 — 오늘의 일진 패와 오행 한 줄 인사 (매일 자동 계산) */
+.today-panel{
+  width:min(92vw,520px); margin-top:calc(env(safe-area-inset-top,0px) + 60px);
+  padding:9px 14px 10px; text-align:center; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(143,29,22,.26), transparent 70%),
+    linear-gradient(180deg, rgba(34,18,11,.9) 0%, rgba(20,11,7,.9) 55%, rgba(12,6,4,.92) 100%);
+  border:1px solid rgba(216,178,92,.55); border-radius:6px;
+  box-shadow:0 12px 28px rgba(0,0,0,.55), 0 0 0 3px rgba(12,6,4,.5), 0 0 0 4px rgba(216,178,92,.22), inset 0 0 24px rgba(150,80,30,.2);
+  animation:todayPanelIn .8s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes todayPanelIn{ from{ opacity:0; transform:translateY(-12px); } to{ opacity:1; transform:none; } }
+.today-panel .today-badge{
+  font-family:var(--font-serif); font-size:clamp(12px,3.2vw,14px); font-weight:700;
+  letter-spacing:.05em; color:var(--gold-bright); line-height:1.4;
+  text-shadow:0 1px 6px rgba(0,0,0,.75);
+}
+.today-panel .today-badge .tb-spark{ color:var(--gold); opacity:.85; margin:0 5px; font-size:.82em; }
+.today-panel .today-badge .tb-sep{ color:rgba(216,178,92,.55); margin:0 4px; }
+.today-panel .today-year{
+  margin-top:1px; font-size:clamp(10.5px,2.7vw,12px); letter-spacing:.14em;
+  color:rgba(230,203,146,.74); text-shadow:0 1px 4px rgba(0,0,0,.75);
+}
+.today-panel .today-greeting{
+  margin-top:6px; font-family:var(--font-serif); font-size:clamp(12.5px,3.3vw,14.5px);
+  line-height:1.55; color:#f4e4c0; word-break:keep-all;
+  text-shadow:0 1px 5px rgba(0,0,0,.75);
 }
 .dialogue-area{
   width:100%; display:flex; flex-direction:column; align-items:center; gap:9px;
@@ -810,6 +859,12 @@ body[data-scene="4"] #embers{ opacity:.4; }
   text-shadow:0 1px 0 rgba(255,248,230,.5);
 }
 .form-desc{ font-size:clamp(12.5px,3.1vw,14px); color:#6a4b2e; line-height:1.65; word-break:keep-all; }
+.form-today{
+  display:inline-block; margin:7px auto 0; padding:3px 12px;
+  font-family:var(--font-serif); font-size:clamp(11px,2.85vw,12.5px); font-weight:700;
+  letter-spacing:.02em; color:#7a2a1c; line-height:1.5;
+  background:rgba(143,29,22,.07); border:1px dashed rgba(143,29,22,.38); border-radius:999px;
+}
 .form-seal{
   position:absolute; top:-6px; right:-2px; width:42px; height:42px;
   border:2px solid rgba(150,30,22,.62); border-radius:5px;
@@ -1172,6 +1227,12 @@ body[data-scene="4"] #embers{ opacity:.4; }
   transform:rotate(8deg); box-shadow:inset 0 0 0 2px rgba(150,30,22,.18);
 }
 .result-year{ font-size:clamp(11px,2.8vw,13px); letter-spacing:.28em; text-indent:.28em; color:#8a5a2a; }
+.result-today{
+  display:inline-block; margin:0 0 8px; padding:2px 12px;
+  font-family:var(--font-serif); font-size:clamp(11px,2.8vw,12.5px); font-weight:700;
+  letter-spacing:.02em; color:#7a2a1c; line-height:1.5;
+  background:rgba(143,29,22,.07); border:1px dashed rgba(143,29,22,.38); border-radius:999px;
+}
 .result-name{
   margin:2px 0 8px; font-family:var(--font-brush); font-weight:400;
   font-size:clamp(32px,8.6vw,44px); line-height:1.28; letter-spacing:.01em; color:#2a170c;
@@ -1636,7 +1697,14 @@ body[data-scene="4"] #embers{ opacity:.4; }
   .paper-stamp{ top:0; right:2px; width:32px; height:32px; font-size:18px; border-width:1.5px; }
   .stamp-imprint{ width:88px; height:88px; margin:-42px 0 0 -44px; font-size:36px; }
 }
+@media (max-width:360px){
+  .gate-today-badge{ letter-spacing:.01em; }
+  .gate-today-badge .tb-spark{ margin:0 2px; }
+  .gate-today-badge .tb-sep{ margin:0 2px; }
+}
 @media (max-height:820px){
+  .today-panel{ margin-top:calc(env(safe-area-inset-top,0px) + 54px); padding:7px 12px 8px; }
+  .today-panel .today-greeting{ margin-top:4px; font-size:12px; line-height:1.45; }
   .paper-stage{ padding-top:10px; padding-bottom:calc(12px + var(--kb-h, 0px)); }
   .hanji-form{ padding-top:18px; padding-bottom:14px; }
   .form-head{ margin-bottom:8px; }
@@ -1746,6 +1814,11 @@ body[data-scene="4"] #embers{ opacity:.4; }
       <p class="gate-eyebrow">달빛 아래 오래된 점집</p>
       <h1 class="gate-brand">운명당</h1>
       <p class="gate-brand-hanja">運 命 堂</p>
+      <!-- 오늘의 일진 패 — 접속한 날짜(Asia/Seoul)로 매일 자동 계산 -->
+      <p class="gate-today" id="gateToday" aria-label="오늘의 일진">
+        <span class="gate-today-badge"><span class="tb-spark" aria-hidden="true">✦</span><span id="gateTodayDate"></span><span class="tb-sep">·</span><span id="gateTodayGanji"></span><span class="tb-spark" aria-hidden="true">✦</span></span>
+        <span class="gate-today-year" id="gateTodayYear"></span>
+      </p>
     </header>
 
     <div class="gate-cta">
@@ -1794,6 +1867,12 @@ body[data-scene="4"] #embers{ opacity:.4; }
   </div>
 
   <div class="shrine-ui">
+    <!-- 법당 상단 — 오늘의 일진 패와 오행 한 줄 인사 (매일 자동 계산 · 기존 동자 음성 대사와 분리) -->
+    <div class="today-panel" id="todayPanel" role="note" aria-label="오늘의 일진과 오행 인사">
+      <p class="today-badge"><span class="tb-spark" aria-hidden="true">✦</span><span id="todayBadgeDate"></span><span class="tb-sep">·</span><span id="todayBadgeGanji"></span><span class="tb-sep">·</span><span id="todayBadgeElem"></span><span class="tb-spark" aria-hidden="true">✦</span></p>
+      <p class="today-year" id="todayYear"></p>
+      <p class="today-greeting" id="todayGreeting"></p>
+    </div>
     <div class="dialogue-area">
       <div id="dialogueBox" class="dialogue" role="button" tabindex="0" aria-label="동자의 대화. 누르면 다음으로 넘어가요." data-typing="false" data-line="0">
         <span class="dialogue-name"><i>童</i>댕기 동자</span>
@@ -1834,6 +1913,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
               <p class="form-kicker">댕기 동자의 사주 종이</p>
               <h2 class="form-title">사주를 적는 종이</h2>
               <p class="form-desc">이름과 태어난 날을 붓으로 적어 주시면, 동자가 새해의 기운을 펼쳐 볼게요.</p>
+              <p class="form-today" id="formToday"></p>
             </header>
 
             <div class="form-grid">
@@ -1987,6 +2067,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
                   <li id="resBirth"></li>
                   <li id="resTime"></li>
                 </ul>
+                <p class="result-today" id="resToday"></p>
                 <p class="result-keyword">올해의 열쇠말 · <strong id="resKeyword"></strong></p>
                 <p class="gemini-fortune-badge" id="geminiFortuneBadge" hidden>✦ 제미나이 맞춤 풀이</p>
                 <div class="summary-row">
@@ -3395,10 +3476,132 @@ body[data-scene="4"] #embers{ opacity:.4; }
     };
   }
   function getFortuneYear() {
-    var now = new Date();
-    var y = now.getFullYear();
-    if (now.getMonth() >= 10) y += 1; // 11월·12월에는 다가오는 새해 운세를 봅니다.
+    var p = seoulDateParts(new Date());
+    var y = p.y;
+    if (p.m >= 11) y += 1; // 11월·12월에는 다가오는 새해 운세를 봅니다.
     return y;
+  }
+
+  /* =====================================================
+     오늘의 일진(60갑자) · 오행 · 요일 인사 — Asia/Seoul 기준 매일 자동 계산
+     · 기준일: 2000-01-01 = 무오(戊午, index 54) — fortune-shorts/src/ganji.py 와 동일 공식
+              (1900-01-01 = 갑술(甲戌, index 10) 과도 같은 결과)
+     · 천간(10) × 지지(12) = 60갑자 · 천간 오행(갑을 목 · 병정 화 · 무기 토 · 경신 금 · 임계 수)
+     · 날짜·요일은 기기 시간대와 무관하게 Asia/Seoul(UTC+9, 서머타임 없음) 벽시계 기준
+     ===================================================== */
+  var WEEKDAYS_KO = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+  var DAY_ELEMENTS = {
+    wood:  { key: 'wood',  ko: '목', hanja: '木', name: '나무', lead: '오늘은 싱그러운 나무 기운이 도는' },
+    fire:  { key: 'fire',  ko: '화', hanja: '火', name: '불',   lead: '오늘은 밝게 타오르는 불 기운이 도는' },
+    earth: { key: 'earth', ko: '토', hanja: '土', name: '흙',   lead: '오늘은 묵직한 흙 기운이 도는' },
+    metal: { key: 'metal', ko: '금', hanja: '金', name: '쇠',   lead: '오늘은 단단한 쇠 기운이 도는' },
+    water: { key: 'water', ko: '수', hanja: '水', name: '물',   lead: '오늘은 깊고 맑은 물 기운이 도는' }
+  };
+  var STEM_ELEMENT_INDEX = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]; // 0=목 1=화 2=토 3=금 4=수
+  var ELEMENT_KEYS_BY_INDEX = ['wood', 'fire', 'earth', 'metal', 'water'];
+  // 요일별 한 줄 인사(동자 말투) — 오행 lead + 요일 tail 을 이어 한 문장으로 만듭니다.
+  var WEEKDAY_TAILS = [
+    '한 주를 고요히 내려놓고 마음의 때를 고르기 좋은 날이지.',            // 일요일
+    '차분히 내 사주를 들여다보고 새 한 주를 여는 날이지.',                // 월요일
+    '작은 결심 하나를 세워 두고 하나씩 밀고 나가기 좋은 날이지.',          // 화요일
+    '한 주의 가운데에서 숨을 한 번 고르고 남은 길을 살피기 좋은 날이지.',  // 수요일
+    '미뤄 둔 일 하나를 매듭지으면 마음이 가벼워질 날이지.',                // 목요일
+    '한 주의 쌓인 피로를 다독이고 저녁 한 끼를 따뜻이 챙기기 좋은 날이지.', // 금요일
+    '바쁜 한 주를 내려놓고 편히 쉬며 기운을 채우기 좋은 날이지.'           // 토요일
+  ];
+
+  // 기기 시간대와 관계없이 Asia/Seoul(UTC+9) 벽시계의 연·월·일·요일을 구합니다.
+  function seoulDateParts(baseDate) {
+    var d = (baseDate instanceof Date) ? baseDate : new Date();
+    var sd = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+    return { y: sd.getUTCFullYear(), m: sd.getUTCMonth() + 1, d: sd.getUTCDate(), wd: sd.getUTCDay() };
+  }
+
+  // 양력 날짜 → 60갑자 일진 index (0=갑자 … 59=계해). 2000-01-01 = 무오(54) 기준.
+  function dayGanjiIndex(y, m, d) {
+    var days = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2000, 0, 1)) / 86400000);
+    return ((54 + days) % 60 + 60) % 60;
+  }
+
+  function getDayInfo(baseDate) {
+    var p = seoulDateParts(baseDate);
+    var idx = dayGanjiIndex(p.y, p.m, p.d);
+    var si = idx % 10;
+    var bi = idx % 12;
+    var elemKey = ELEMENT_KEYS_BY_INDEX[STEM_ELEMENT_INDEX[si]];
+    var elem = DAY_ELEMENTS[elemKey];
+    var yInfo = getYearInfo(p.y);
+    var weekday = WEEKDAYS_KO[p.wd];
+    var yearLabel = p.y + '년 ' + yInfo.ganji + '(' + yInfo.hanja.replace('年', '') + ')년';
+    return {
+      date: p.y + '-' + (p.m < 10 ? '0' : '') + p.m + '-' + (p.d < 10 ? '0' : '') + p.d,
+      year: p.y, month: p.m, day: p.d, weekday: weekday, weekdayIdx: p.wd,
+      dateLabel: p.m + '월 ' + p.d + '일 ' + weekday,
+      shortDate: p.m + '월 ' + p.d + '일',
+      ganji: STEMS[si] + BRANCHES[bi],
+      hanja: STEMS_HAN[si] + BRANCHES_HAN[bi],
+      dayName: STEMS[si] + BRANCHES[bi] + '일',
+      dayLabel: STEMS[si] + BRANCHES[bi] + '(' + STEMS_HAN[si] + BRANCHES_HAN[bi] + ')일',
+      idx: idx, stemIdx: si, branchIdx: bi,
+      elementKey: elemKey, elementKo: elem.ko, elementHanja: elem.hanja, elementName: elem.name,
+      elementLabel: elem.ko + '(' + elem.hanja + ')',
+      animal: ZODIAC[bi].name + '의 날',
+      yearGanji: yInfo.ganji, yearHanja: yInfo.hanja, yearAnimal: yInfo.animal, yearLabel: yearLabel,
+      greeting: elem.lead + ' ' + weekday + '이네. ' + WEEKDAY_TAILS[p.wd]
+    };
+  }
+
+  // "오늘(12월 21일 기사일 · 토 기운) 기준 신년 운세" — Scene 3 입력지·Scene 4 두루마리 공통 문구
+  function todayBasisText(info) {
+    var d = info || getDayInfo();
+    return '오늘(' + d.shortDate + ' ' + d.dayName + ' · ' + d.elementKo + ' 기운) 기준 신년 운세';
+  }
+
+  // 대문·법당·사주 종이·두루마리에 오늘의 날짜·일진·오행 인사를 채웁니다. (자정이 지나면 다시 갱신)
+  function updateTodayDisplay(info) {
+    var t = info || getDayInfo();
+    function setText(sel, text) { var el = $(sel); if (el) el.textContent = text; }
+    // Scene 1 대문 — 오늘의 일진 패
+    setText('#gateTodayDate', t.dateLabel);
+    setText('#gateTodayGanji', t.dayLabel);
+    setText('#gateTodayYear', t.elementLabel + ' 기운 · ' + t.yearLabel);
+    // Scene 2 법당 상단 — 일진 패 + 오늘의 오행 한 줄 인사
+    setText('#todayBadgeDate', t.dateLabel);
+    setText('#todayBadgeGanji', t.dayLabel);
+    setText('#todayBadgeElem', t.elementLabel);
+    setText('#todayYear', t.yearLabel + ' · ' + t.animal);
+    setText('#todayGreeting', t.greeting);
+    // Scene 3 사주 입력 · Scene 4 두루마리 — 오늘 기준 신년 운세
+    var basis = todayBasisText(t);
+    setText('#formToday', basis);
+    setText('#resToday', basis);
+    ['#todayPanel', '#gateToday'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      el.setAttribute('data-date', t.date);
+      el.setAttribute('data-ganji', t.ganji);
+      el.setAttribute('data-element', t.elementKo);
+    });
+    ['#formToday', '#resToday'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      el.setAttribute('data-date', t.date);
+      el.setAttribute('data-ganji', t.ganji);
+    });
+    return t;
+  }
+
+  var todayRefreshTimer = null;
+  function scheduleTodayRefresh() {
+    if (todayRefreshTimer) clearTimeout(todayRefreshTimer);
+    var d = new Date();
+    var dayMs = 24 * 60 * 60 * 1000;
+    var seoulNowMs = d.getTime() + 9 * 60 * 60 * 1000;
+    var msToMidnight = dayMs - (((seoulNowMs % dayMs) + dayMs) % dayMs) + 1500; // 서울 자정 + 1.5초
+    todayRefreshTimer = setTimeout(function () {
+      updateTodayDisplay();
+      scheduleTodayRefresh();
+    }, msToMidnight);
   }
 
   /* =====================================================
@@ -4825,6 +5028,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   function renderFortune(f) {
     lastFortune = f;
     $('#resYear').textContent = yearHanja(f.year.year) + ' ' + f.year.hanja + ' · 新年運勢';
+    $('#resToday').textContent = todayBasisText();
     $('#resName').textContent = f.name;
     $('#resGender').textContent = f.data.gender + '성';
     $('#resBirth').textContent = f.data.calendar + ' ' + f.data.year + '년 ' + f.data.month + '월 ' + f.data.day + '일 · ' + f.zodiac.name + '띠';
@@ -5028,6 +5232,8 @@ body[data-scene="4"] #embers{ opacity:.4; }
   // 검수용 읽기 전용 도우미 (화면 동작에는 영향 없음)
   window.__jeomjipDebug = {
     calcSamjae: calcSamjae, getYearInfo: getYearInfo, getFortuneYear: getFortuneYear,
+    getDayInfo: getDayInfo, dayGanjiIndex: dayGanjiIndex, updateTodayDisplay: updateTodayDisplay,
+    todayInfo: function () { return getDayInfo(); }, todayBasisText: todayBasisText,
     branchOfYear: branchOfYear, generateFortuneReading: generateFortuneReading, normalizeFortuneInput: normalizeFortuneInput,
     ASSETS: ASSETS, assetState: assetState, buildShareText: function () { return lastFortune ? buildShareText(lastFortune) : ''; },
     audioEls: { bgm: bgmAudio, door: sfxAudio.doorOpenSound, bell: sfxAudio.bellSound, footsteps: sfxAudio.footsteps, narration: narrationEls, summary: summaryEls },
@@ -5291,6 +5497,13 @@ body[data-scene="4"] #embers{ opacity:.4; }
     updateZodiac();
     updateSelectStates();
     updateBrushFollow();
+    updateTodayDisplay();       // 오늘의 날짜·요일·일진·오행 인사 (Asia/Seoul)
+    scheduleTodayRefresh();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      updateTodayDisplay();     // 앱으로 돌아왔을 때 자정이 지났으면 바로 새 날짜로 갱신
+      scheduleTodayRefresh();
+    });
 
     Object.keys(scenes).forEach(function (key) {
       var el = scenes[key];
