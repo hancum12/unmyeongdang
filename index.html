@@ -865,6 +865,35 @@ body[data-scene="4"] #embers{ opacity:.4; }
   letter-spacing:.02em; color:#7a2a1c; line-height:1.5;
   background:rgba(143,29,22,.07); border:1px dashed rgba(143,29,22,.38); border-radius:999px;
 }
+/* ---------- Scene 3 점사 모드 선택 (☀️ 오늘의 점사 | 🎍 신년 운세) ---------- */
+.mode-select{ display:flex; gap:10px; margin:0 0 clamp(12px,3vw,18px); }
+.mode-btn{
+  position:relative; flex:1 1 0; min-width:0; min-height:64px; padding:9px 8px 8px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  font-family:var(--font-serif); font-size:clamp(15px,4.2vw,17.5px); font-weight:700;
+  letter-spacing:.02em; line-height:1.25; color:#6a4322; cursor:pointer;
+  background:linear-gradient(180deg, rgba(255,250,235,.6), rgba(226,205,164,.52));
+  border:1.5px solid rgba(140,95,45,.55); border-radius:10px;
+  box-shadow:0 2px 0 rgba(90,50,20,.18), inset 0 0 0 2px rgba(255,250,235,.25);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .14s ease, box-shadow .18s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+.mode-btn .mode-ico{ font-size:clamp(18px,4.8vw,21px); line-height:1; }
+.mode-btn .mode-name{ display:block; word-break:keep-all; }
+.mode-btn .mode-sub{ display:block; font-size:clamp(10px,2.65vw,11.5px); font-weight:400; letter-spacing:.01em; color:#8a5a2a; opacity:.92; word-break:keep-all; }
+.mode-btn:hover{ background:linear-gradient(180deg, rgba(255,252,240,.78), rgba(232,213,175,.68)); }
+.mode-btn:active{ transform:translateY(1px) scale(.99); }
+.mode-btn:focus-visible{ outline:2px solid #8f1d16; outline-offset:2px; }
+.mode-btn.is-active{
+  color:#f8e8c0;
+  background:linear-gradient(180deg,#9a2219 0%,#7a1710 60%,#5c100b 100%);
+  border-color:#4a0c08;
+  box-shadow:0 4px 10px rgba(70,14,10,.35), inset 0 0 0 2px rgba(246,215,140,.55);
+}
+.mode-btn.is-active .mode-sub{ color:#f3d79d; opacity:.95; }
+.mode-btn.is-active::after{
+  content:"✓"; position:absolute; top:7px; right:9px; font-size:11px; line-height:1; color:#f8e8c0; opacity:.9;
+}
 .form-seal{
   position:absolute; top:-6px; right:-2px; width:42px; height:42px;
   border:2px solid rgba(150,30,22,.62); border-radius:5px;
@@ -1227,6 +1256,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   transform:rotate(8deg); box-shadow:inset 0 0 0 2px rgba(150,30,22,.18);
 }
 .result-year{ font-size:clamp(11px,2.8vw,13px); letter-spacing:.28em; text-indent:.28em; color:#8a5a2a; }
+.result-view.mode-daily .result-year{ letter-spacing:.12em; text-indent:.12em; padding:0 44px; }
 .result-today{
   display:inline-block; margin:0 0 8px; padding:2px 12px;
   font-family:var(--font-serif); font-size:clamp(11px,2.8vw,12.5px); font-weight:700;
@@ -1291,6 +1321,23 @@ body[data-scene="4"] #embers{ opacity:.4; }
 .section-seal.caution{ background:linear-gradient(180deg,#3b2c22,#1d1410); color:#f1d99a; }
 .stars{ font-size:clamp(12px,3vw,14px); color:#b8860b; letter-spacing:2px; white-space:nowrap; }
 .stars .off{ color:rgba(140,100,50,.32); }
+.stars[hidden]{ display:none; }
+.section-badges{ display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; }
+/* 오늘의 점사 길흉 배지 (Scene 4) */
+.daily-grade{
+  display:inline-flex; align-items:center; padding:2px 11px 2px;
+  font-family:var(--font-serif); font-size:clamp(12px,3vw,13.5px); font-weight:700; letter-spacing:.06em;
+  border-radius:999px; border:1.5px solid rgba(143,29,22,.5); color:#7a1710;
+  background:rgba(143,29,22,.07); white-space:nowrap;
+}
+.daily-grade[hidden]{ display:none; }
+.daily-grade.g-dae{ color:#f8e8c0; background:linear-gradient(180deg,#a82a1f,#6d130e); border-color:#4a0c08; }
+.daily-grade.g-gil{ color:#f8e8c0; background:linear-gradient(180deg,#9a2219,#7a1710); border-color:#5c100b; }
+.daily-grade.g-pyeong{ color:#6b3a16; background:rgba(216,178,92,.3); border-color:rgba(150,110,55,.55); }
+.daily-grade.g-juui{ color:#7a1710; background:rgba(143,29,22,.1); border-color:rgba(143,29,22,.55); border-style:dashed; }
+.daily-grade.g-gyeonggye{ color:#f8e8c0; background:linear-gradient(180deg,#3b2c22,#1d1410); border-color:#1d1410; }
+#samjaeBox[hidden]{ display:none; }
+#resultView.mode-daily .fortune-toggle .toggle-label{ animation:none; opacity:.95; }
 .section-text{
   font-size:clamp(14.5px,3.65vw,16.5px); line-height:1.92; color:#33200f;
   word-break:keep-all; overflow-wrap:anywhere; letter-spacing:-.002em;
@@ -1688,6 +1735,9 @@ body[data-scene="4"] #embers{ opacity:.4; }
 @media (max-width:420px){
   .gate-brand{ letter-spacing:-.01em; }
   .form-seal{ width:36px; height:36px; font-size:20px; top:-8px; right:-6px; }
+  .mode-select{ gap:8px; }
+  .mode-btn{ min-height:58px; padding:7px 5px 7px; }
+  .mode-btn .mode-sub{ letter-spacing:0; }
   .birth-row{ gap:7px; }
   .select-input{ padding-right:19px; }
   .sel-caret{ width:12px; right:2px; }
@@ -1707,6 +1757,10 @@ body[data-scene="4"] #embers{ opacity:.4; }
   .today-panel .today-greeting{ margin-top:4px; font-size:12px; line-height:1.45; }
   .paper-stage{ padding-top:10px; padding-bottom:calc(12px + var(--kb-h, 0px)); }
   .hanji-form{ padding-top:18px; padding-bottom:14px; }
+  .mode-select{ margin-bottom:8px; }
+  .mode-btn{ min-height:54px; padding:6px 5px 6px; gap:1px; }
+  .mode-btn .mode-ico{ font-size:17px; }
+  .mode-btn .mode-sub{ font-size:10px; }
   .form-head{ margin-bottom:8px; }
   .form-title{ font-size:clamp(32px,8.4vw,40px); }
   .form-desc{ font-size:12px; line-height:1.5; }
@@ -1752,6 +1806,13 @@ body[data-scene="4"] #embers{ opacity:.4; }
 <audio id="summaryAudio3" preload="none" playsinline data-src="./audio/summary_3.mp3"></audio>
 <audio id="summaryAudio4" preload="none" playsinline data-src="./audio/summary_4.mp3"></audio>
 <audio id="summaryAudio5" preload="none" playsinline data-src="./audio/summary_5.mp3"></audio>
+<!-- Scene 4 '☀️ 오늘의 점사' 동자 짧은 조언 5종 (상생·비화·설기·극·충 → overallIdx 0~4 와 1:1 대응, 각 25~35초)
+     신년 운세(summary_0..5.mp3, 약 3분)와 구분되어 매일 듣기 부담 없는 짧은 음성입니다. 선택된 상성 1개만 재생 시점에 불러옵니다. -->
+<audio id="dailyAudio0" preload="none" playsinline data-src="./audio/daily_0.mp3"></audio>
+<audio id="dailyAudio1" preload="none" playsinline data-src="./audio/daily_1.mp3"></audio>
+<audio id="dailyAudio2" preload="none" playsinline data-src="./audio/daily_2.mp3"></audio>
+<audio id="dailyAudio3" preload="none" playsinline data-src="./audio/daily_3.mp3"></audio>
+<audio id="dailyAudio4" preload="none" playsinline data-src="./audio/daily_4.mp3"></audio>
 <button type="button" id="bgmToggle" class="bgm-toggle" aria-label="소리 켜기" aria-pressed="false" title="소리 켜기/끄기 (배경 음악·나레이션)">
   <span class="bgm-ico" id="bgmIcon" aria-hidden="true">🔇</span>
 </button>
@@ -1908,11 +1969,24 @@ body[data-scene="4"] #embers{ opacity:.4; }
       <div class="scroll-unroll" id="formUnroll">
         <div class="scroll-clip">
           <form id="sajuForm" class="hanji-form" novalidate autocomplete="off">
+            <!-- 점사 모드 선택 — ☀️ 오늘의 점사(오늘 일진·상성 계산) | 🎍 신년 운세(기존 4대 운세·삼재) -->
+            <div class="mode-select" id="modeSelect" role="radiogroup" aria-label="점사 종류 선택">
+              <button type="button" class="mode-btn" id="modeBtnDaily" role="radio" aria-checked="false" data-mode="daily">
+                <span class="mode-ico" aria-hidden="true">☀️</span>
+                <span class="mode-name">오늘의 점사</span>
+                <span class="mode-sub">오늘 날짜·일진 상성 풀이</span>
+              </button>
+              <button type="button" class="mode-btn is-active" id="modeBtnYear" role="radio" aria-checked="true" data-mode="year">
+                <span class="mode-ico" aria-hidden="true">🎍</span>
+                <span class="mode-name">신년 운세</span>
+                <span class="mode-sub">새해 흐름·삼재 3분 풀이</span>
+              </button>
+            </div>
             <header class="form-head">
               <span class="form-seal" aria-hidden="true">占</span>
               <p class="form-kicker">댕기 동자의 사주 종이</p>
               <h2 class="form-title">사주를 적는 종이</h2>
-              <p class="form-desc">이름과 태어난 날을 붓으로 적어 주시면, 동자가 새해의 기운을 펼쳐 볼게요.</p>
+              <p class="form-desc" id="formDesc">이름과 태어난 날을 붓으로 적어 주시면, 동자가 새해의 기운을 펼쳐 볼게요.</p>
               <p class="form-today" id="formToday"></p>
             </header>
 
@@ -2061,14 +2135,14 @@ body[data-scene="4"] #embers{ opacity:.4; }
               <header class="result-header ink-item" style="--delay:.25s">
                 <span class="paper-stamp" aria-hidden="true">占</span>
                 <p class="result-year" id="resYear"></p>
-                <h2 class="result-name"><span id="resName"></span> 님의 신년 사주</h2>
+                <h2 class="result-name"><span id="resName"></span> 님의 <span id="resModeTitle">신년 사주</span></h2>
                 <ul class="result-meta">
                   <li id="resGender"></li>
                   <li id="resBirth"></li>
                   <li id="resTime"></li>
                 </ul>
                 <p class="result-today" id="resToday"></p>
-                <p class="result-keyword">올해의 열쇠말 · <strong id="resKeyword"></strong></p>
+                <p class="result-keyword"><span id="resKeywordLabel">올해의 열쇠말</span> · <strong id="resKeyword"></strong></p>
                 <p class="gemini-fortune-badge" id="geminiFortuneBadge" hidden>✦ 제미나이 맞춤 풀이</p>
                 <div class="summary-row">
                   <button type="button" id="summaryBtn" class="summary-btn" aria-pressed="false" aria-label="동자 사주 풀이 듣기">
@@ -2080,8 +2154,8 @@ body[data-scene="4"] #embers{ opacity:.4; }
 
               <section class="fortune-section ink-item" style="--delay:.5s" data-fortune="overall" id="sectionOverall" aria-label="총운 상세 보기">
                 <div class="section-head">
-                  <h3 class="section-title"><span class="section-seal">總</span>올해의 총운</h3>
-                  <span class="stars" id="starsOverall"></span>
+                  <h3 class="section-title"><span class="section-seal" id="sealOverall">總</span><span id="titleOverall">올해의 총운</span></h3>
+                  <span class="section-badges"><span class="daily-grade" id="gradeOverall" hidden></span><span class="stars" id="starsOverall"></span></span>
                 </div>
                 <p class="section-text" id="fortuneOverall"></p>
                 <button type="button" class="fortune-toggle" aria-expanded="false" aria-controls="detailOverall" data-toggle="overall">
@@ -2094,7 +2168,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
 
               <section class="fortune-section ink-item" style="--delay:.78s" data-fortune="wealth" id="sectionWealth" aria-label="재물운 상세 보기">
                 <div class="section-head">
-                  <h3 class="section-title"><span class="section-seal">財</span>재물과 직업운</h3>
+                  <h3 class="section-title"><span class="section-seal" id="sealWealth">財</span><span id="titleWealth">재물과 직업운</span></h3>
                   <span class="stars" id="starsWealth"></span>
                 </div>
                 <p class="section-text" id="fortuneWealth"></p>
@@ -2108,7 +2182,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
 
               <section class="fortune-section ink-item" style="--delay:1.06s" data-fortune="health" id="sectionHealth" aria-label="건강운 상세 보기">
                 <div class="section-head">
-                  <h3 class="section-title"><span class="section-seal">健</span>건강과 대인관계</h3>
+                  <h3 class="section-title"><span class="section-seal" id="sealHealth">健</span><span id="titleHealth">건강과 대인관계</span></h3>
                   <span class="stars" id="starsHealth"></span>
                 </div>
                 <p class="section-text" id="fortuneHealth"></p>
@@ -2122,7 +2196,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
 
               <section class="fortune-section ink-item" style="--delay:1.34s" data-fortune="caution" id="sectionCaution" aria-label="조심할 점 상세 보기">
                 <div class="section-head">
-                  <h3 class="section-title"><span class="section-seal caution">慎</span>올해 꼭 조심해야 할 점</h3>
+                  <h3 class="section-title"><span class="section-seal caution" id="sealCaution">慎</span><span id="titleCaution">올해 꼭 조심해야 할 점</span></h3>
                 </div>
                 <p class="section-text" id="fortuneCaution"></p>
                 <button type="button" class="fortune-toggle" aria-expanded="false" aria-controls="detailCaution" data-toggle="caution">
@@ -2366,6 +2440,10 @@ body[data-scene="4"] #embers{ opacity:.4; }
   var narrationEls = [$('#narrationAudio0'), $('#narrationAudio1'), $('#narrationAudio2')];
   // Scene 4 아기 동자 신점 요약 음성 6종 (운세 유형 overallIdx 0~5 와 1:1)
   var summaryEls = [$('#summaryAudio0'), $('#summaryAudio1'), $('#summaryAudio2'), $('#summaryAudio3'), $('#summaryAudio4'), $('#summaryAudio5')];
+  // Scene 4 '☀️ 오늘의 점사' 동자 짧은 조언 5종 (상생·비화·설기·극·충 — overallIdx 0~4 와 1:1)
+  var dailyEls = [$('#dailyAudio0'), $('#dailyAudio1'), $('#dailyAudio2'), $('#dailyAudio3'), $('#dailyAudio4')];
+  var readingMode = 'year';   // 'year' = 🎍 신년 운세(기존) · 'daily' = ☀️ 오늘의 점사(날짜별 일진·상성 계산)
+  var lastFortune = null;     // renderFortune 에서 채움 (var 호이스팅으로 위쪽 함수에서도 참조 가능)
   var SFX_VOLUME = { doorOpenSound: 0.95, bellSound: 1.0, footsteps: 0.9 };
   var SUMMARY_VOLUME = 1.0;
   var BELL_GAIN = 0.48;           // Web Audio 방울 버퍼 재생 게인 — 기존 1.0 대비 약 50% 추가 감소(약 -6.4dB)
@@ -2693,8 +2771,8 @@ body[data-scene="4"] #embers{ opacity:.4; }
     primeAudioElement(sfxAudio.bellSound);
     primeAudioElement(sfxAudio.footsteps);
     narrationEls.forEach(primeAudioElement);
-    // 요약 음성은 외부 파일(./audio/summary_{i}.mp3) — 아직 src 가 없는 요소는 건너뛰고, 선택된 유형만 '점사 보기'에서 미리 깨워 둡니다.
-    summaryEls.forEach(function (a) { if (a && a.getAttribute('src')) primeAudioElement(a); });
+    // 요약 음성은 외부 파일(./audio/summary_{i}.mp3, ./audio/daily_{i}.mp3) — 아직 src 가 없는 요소는 건너뛰고, 선택된 유형만 '점사 보기'에서 미리 깨워 둡니다.
+    summaryEls.concat(dailyEls).forEach(function (a) { if (a && a.getAttribute('src')) primeAudioElement(a); });
     decodeBellBuffer();  // 방울 data URI 를 AudioContext.decodeAudioData() 로 미리 디코딩
     audioUnlocked = true;
   }
@@ -2785,14 +2863,17 @@ body[data-scene="4"] #embers{ opacity:.4; }
     }
   }
 
-  /* ---------- Scene 4 아기 동자 사주 풀이 내레이션 (운세 유형 overallIdx 0~5 ↔ summaryEls[0~5])
-     · 약 3분 20~35초 분량 6종은 ./audio/summary_{idx}.mp3 외부 파일 — 선택된 유형 1개만 재생 시점에 로드
+  /* ---------- Scene 4 댕기 동자 풀이 음성
+     · 🎍 신년 운세: 운세 유형 overallIdx 0~5 ↔ summaryEls[0~5] (./audio/summary_{idx}.mp3, 약 3분 20~35초)
+     · ☀️ 오늘의 점사: 상성 5종(상생·비화·설기·극·충) overallIdx 0~4 ↔ dailyEls[0~4] (./audio/daily_{idx}.mp3, 25~35초)
      · ⏸ 멈춤 = 일시정지, ▶ 계속 듣기 = 멈춘 지점부터 이어 듣기
      · 버튼 옆에 경과/전체 시간(01:23 / 03:30) 표시 ---------- */
   var summaryBtn = $('#summaryBtn');
   var summaryIcon = $('#summaryIcon');
   var summaryLabel = $('#summaryLabel');
   var summaryTimeEl = $('#summaryTime');
+  // 지금 결과의 모드에 맞는 요약 음성 목록을 돌려줍니다.
+  function summaryList() { return (lastFortune && lastFortune.mode === 'daily') ? dailyEls : summaryEls; }
   function fmtClock(sec) {
     if (!isFinite(sec) || sec < 0) sec = 0;
     sec = Math.floor(sec);
@@ -2801,7 +2882,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   }
   function updateSummaryTime() {
     if (!summaryTimeEl) return;
-    var a = summaryEls[summaryIdx];
+    var a = summaryList()[summaryIdx];
     if (!a || summaryIdx < 0 || !a.getAttribute('src')) { summaryTimeEl.hidden = true; return; }
     var cur = a.currentTime || 0;
     var dur = a.duration;
@@ -2817,7 +2898,8 @@ body[data-scene="4"] #embers{ opacity:.4; }
   }
   function updateSummaryBtn() {
     if (!summaryBtn) return;
-    var pausedMid = !summaryPlaying && summaryPausedByUser && summaryIdx >= 0 && summaryEls[summaryIdx] && !summaryEls[summaryIdx].ended;
+    var curSum = summaryList()[summaryIdx];
+    var pausedMid = !summaryPlaying && summaryPausedByUser && summaryIdx >= 0 && curSum && !curSum.ended;
     summaryBtn.classList.toggle('is-playing', !!summaryPlaying);
     summaryBtn.setAttribute('aria-pressed', summaryPlaying ? 'true' : 'false');
     summaryBtn.setAttribute('aria-label', summaryPlaying ? '동자 풀이 멈춤' : (pausedMid ? '동자 풀이 계속 듣기' : '동자 풀이 듣기'));
@@ -2825,8 +2907,9 @@ body[data-scene="4"] #embers{ opacity:.4; }
     if (summaryLabel) summaryLabel.textContent = summaryPlaying ? '멈춤' : (pausedMid ? '계속 듣기' : '동자 풀이 듣기');
     updateSummaryTime();
   }
-  function ensureSummarySrc(idx) {
-    var a = summaryEls[idx];
+  function ensureSummarySrc(idx, list) {
+    var arr = list || summaryList();
+    var a = arr[idx];
     if (!a) return null;
     var want = a.getAttribute('data-src');
     if (want && a.getAttribute('src') !== want) {
@@ -2834,13 +2917,14 @@ body[data-scene="4"] #embers{ opacity:.4; }
     }
     return a;
   }
-  function primeSummaryIdx(idx) {
-    if (!(idx >= 0 && idx < summaryEls.length)) return;
-    var a = ensureSummarySrc(idx);
+  function primeSummaryIdx(idx, list) {
+    var arr = list || summaryList();
+    if (!(idx >= 0 && idx < arr.length)) return;
+    var a = ensureSummarySrc(idx, arr);
     if (a && !a._primed) primeAudioElement(a);
   }
   function stopSummaryEls() {
-    summaryEls.forEach(function (a) { if (a) { try { a.pause(); a.currentTime = 0; } catch (e) {} } });
+    summaryEls.concat(dailyEls).forEach(function (a) { if (a) { try { a.pause(); a.currentTime = 0; } catch (e) {} } });
   }
   function clearBellSummaryTimer() {
     if (bellSummaryTimer) { clearTimeout(bellSummaryTimer); bellSummaryTimer = null; }
@@ -2856,35 +2940,39 @@ body[data-scene="4"] #embers{ opacity:.4; }
     updateSummaryBtn();
   }
   function bindSummaryEnded() {
-    summaryEls.forEach(function (a, i) {
-      if (!a || summaryEndedBound[i]) return;
-      summaryEndedBound[i] = true;
-      a.addEventListener('ended', function () {
-        if (summaryIdx === i) {
-          summaryPlaying = false;
-          summaryPausedByUser = false;
-          summaryPausedByMute = false;
-          stopSummaryTick();
-          updateSummaryBtn();
-        }
+    [summaryEls, dailyEls].forEach(function (list, li) {
+      list.forEach(function (a, i) {
+        var boundKey = li + ':' + i;
+        if (!a || summaryEndedBound[boundKey]) return;
+        summaryEndedBound[boundKey] = true;
+        a.addEventListener('ended', function () {
+          if (summaryIdx === i && summaryList()[i] === a) {
+            summaryPlaying = false;
+            summaryPausedByUser = false;
+            summaryPausedByMute = false;
+            stopSummaryTick();
+            updateSummaryBtn();
+          }
+        });
+        a.addEventListener('timeupdate', function () { if (summaryIdx === i && summaryList()[i] === a) updateSummaryTime(); });
+        a.addEventListener('loadedmetadata', function () { if (summaryIdx === i && summaryList()[i] === a) updateSummaryTime(); });
+        a.addEventListener('durationchange', function () { if (summaryIdx === i && summaryList()[i] === a) updateSummaryTime(); });
       });
-      a.addEventListener('timeupdate', function () { if (summaryIdx === i) updateSummaryTime(); });
-      a.addEventListener('loadedmetadata', function () { if (summaryIdx === i) updateSummaryTime(); });
-      a.addEventListener('durationchange', function () { if (summaryIdx === i) updateSummaryTime(); });
     });
   }
   function playSummary(idx) {
     bindSummaryEnded();
     clearBellSummaryTimer();
+    var list = summaryList();
     idx = Number(idx);
-    if (!(idx >= 0 && idx < summaryEls.length)) idx = 0;
+    if (!(idx >= 0 && idx < list.length)) idx = 0;
     // 같은 유형이 멈춰 있으면 이어 듣기
-    var cur = summaryEls[summaryIdx];
+    var cur = list[summaryIdx];
     if (summaryIdx === idx && summaryPausedByUser && cur && !cur.ended && cur.currentTime > 0) {
       return resumeSummary();
     }
     stopSummaryEls();
-    var a = ensureSummarySrc(idx);
+    var a = ensureSummarySrc(idx, list);
     if (!a) return;
     summaryIdx = idx;
     summaryStartedAt = performance.now();
@@ -2908,7 +2996,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
     } catch (e) { summaryPlaying = false; updateSummaryBtn(); }
   }
   function pauseSummary() {
-    var a = summaryEls[summaryIdx];
+    var a = summaryList()[summaryIdx];
     if (a && !a.paused && !a.ended) {
       try { a.pause(); } catch (e) {}
       summaryPausedByUser = true;
@@ -2919,7 +3007,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   }
   function resumeSummary() {
     var idx = summaryIdx;
-    var a = summaryEls[idx];
+    var a = summaryList()[idx];
     if (!a || a.ended) return;
     try {
       a.muted = false; a.volume = SUMMARY_VOLUME;
@@ -2936,7 +3024,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
     } catch (e) { summaryPlaying = false; updateSummaryBtn(); }
   }
   function pauseSummaryForMute() {
-    var a = summaryEls[summaryIdx];
+    var a = summaryList()[summaryIdx];
     if (a && !a.paused && !a.ended) {
       try { a.pause(); summaryPausedByMute = true; } catch (e) {}
     }
@@ -2944,7 +3032,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   }
   function resumeSummaryAfterMute() {
     if (bgmUserMuted || currentScene !== 4 || !summaryPausedByMute) return;
-    var a = summaryEls[summaryIdx];
+    var a = summaryList()[summaryIdx];
     if (a && a.paused && !a.ended) {
       summaryPausedByMute = false;
       try {
@@ -2964,7 +3052,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
       startBgm();
       resumeNarrationAfterMute();
     }
-    var cur = summaryEls[summaryIdx];
+    var cur = summaryList()[summaryIdx];
     if (summaryIdx >= 0 && summaryPausedByUser && cur && !cur.ended && cur.currentTime > 0) {
       resumeSummary(); return;                        // ▶ 계속 듣기
     }
@@ -2979,7 +3067,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
       if (a) { try { a.muted = bgmUserMuted; } catch (e) {} }
     });
     narrationEls.forEach(function (a) { if (a) { try { a.muted = bgmUserMuted; } catch (e) {} } });
-    summaryEls.forEach(function (a) { if (a) { try { a.muted = bgmUserMuted; } catch (e) {} } });
+    summaryEls.concat(dailyEls).forEach(function (a) { if (a) { try { a.muted = bgmUserMuted; } catch (e) {} } });
     if (bgmAudio) { try { bgmAudio.muted = bgmUserMuted; } catch (e) {} }
   }
   if (bgmToggle) bgmToggle.addEventListener('click', function () {
@@ -3556,6 +3644,11 @@ body[data-scene="4"] #embers{ opacity:.4; }
     var d = info || getDayInfo();
     return '오늘(' + d.shortDate + ' ' + d.dayName + ' · ' + d.elementKo + ' 기운) 기준 신년 운세';
   }
+  // ☀️ 오늘의 점사 모드 문구 — 같은 오늘 일진을 기준으로 오늘의 점사를 본다고 알려 줍니다.
+  function dailyBasisText(info) {
+    var d = info || getDayInfo();
+    return '오늘(' + d.shortDate + ' ' + d.dayName + ' · ' + d.elementKo + ' 기운) 기준 오늘의 점사';
+  }
 
   // 대문·법당·사주 종이·두루마리에 오늘의 날짜·일진·오행 인사를 채웁니다. (자정이 지나면 다시 갱신)
   function updateTodayDisplay(info) {
@@ -3571,10 +3664,10 @@ body[data-scene="4"] #embers{ opacity:.4; }
     setText('#todayBadgeElem', t.elementLabel);
     setText('#todayYear', t.yearLabel + ' · ' + t.animal);
     setText('#todayGreeting', t.greeting);
-    // Scene 3 사주 입력 · Scene 4 두루마리 — 오늘 기준 신년 운세
-    var basis = todayBasisText(t);
-    setText('#formToday', basis);
-    setText('#resToday', basis);
+    // Scene 3 사주 입력 · Scene 4 두루마리 — 지금 모드에 맞는 기준 문구(신년 운세 / 오늘의 점사)
+    var modeOfBasis = (lastFortune && lastFortune.mode) ? lastFortune.mode : readingMode;
+    setText('#formToday', readingMode === 'daily' ? dailyBasisText(t) : todayBasisText(t));
+    setText('#resToday', modeOfBasis === 'daily' ? dailyBasisText(t) : todayBasisText(t));
     ['#todayPanel', '#gateToday'].forEach(function (sel) {
       var el = $(sel);
       if (!el) return;
@@ -3590,6 +3683,41 @@ body[data-scene="4"] #embers{ opacity:.4; }
     });
     return t;
   }
+
+  /* =====================================================
+     점사 모드 선택 — ☀️ 오늘의 점사 | 🎍 신년 운세 (Scene 3 한지 입력 폼 맨 위)
+     · year  : 기존 4대 신년 운세 + 삼재 + summary_0..5.mp3 (3분 풀이)
+     · daily : 오늘(Asia/Seoul) 60갑자 일진 × 내 띠·생년/생일 오행 상성 → 오늘의 점사 + daily_0..4.mp3 (25~35초)
+     ===================================================== */
+  var MODE_DESC = {
+    year: '이름과 태어난 날을 붓으로 적어 주시면, 동자가 새해의 기운을 펼쳐 볼게요.',
+    daily: '이름과 태어난 날을 붓으로 적어 주시면, 동자가 오늘 날짜·일진에 맞춰 오늘의 기운을 펼쳐 볼게요.'
+  };
+  function setReadingMode(mode) {
+    readingMode = (mode === 'daily') ? 'daily' : 'year';
+    $$('#modeSelect .mode-btn').forEach(function (b) {
+      var on = b.getAttribute('data-mode') === readingMode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    var desc = $('#formDesc');
+    if (desc) desc.textContent = MODE_DESC[readingMode];
+    var t = getDayInfo();
+    var ft = $('#formToday');
+    if (ft) {
+      ft.textContent = readingMode === 'daily' ? dailyBasisText(t) : todayBasisText(t);
+      ft.setAttribute('data-date', t.date);
+      ft.setAttribute('data-ganji', t.ganji);
+    }
+    var formEl = $('#sajuForm');
+    if (formEl) formEl.setAttribute('data-mode', readingMode);
+    return readingMode;
+  }
+  $$('#modeSelect .mode-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setReadingMode(b.getAttribute('data-mode'));
+    });
+  });
 
   var todayRefreshTimer = null;
   function scheduleTodayRefresh() {
@@ -4257,14 +4385,15 @@ body[data-scene="4"] #embers{ opacity:.4; }
       year: y,
       month: m,
       day: d,
-      hour: (timeKey && HOURS[timeKey]) ? timeKey : 'unknown'
+      hour: (timeKey && HOURS[timeKey]) ? timeKey : 'unknown',
+      mode: readingMode
     };
 
-    // 이 사용자에게 나올 운세 유형의 요약 음성(./audio/summary_{idx}.mp3)을 사용자 제스처 안에서
-    // 미리 깨워 두어(무음 재생 후 정지), 결과 화면에서 지연 없이 바로 재생되게 합니다.
+    // 이 사용자에게 나올 풀이 음성(신년: ./audio/summary_{idx}.mp3 · 오늘의 점사: ./audio/daily_{idx}.mp3)을
+    // 사용자 제스처 안에서 미리 깨워 두어(무음 재생 후 정지), 결과 화면에서 지연 없이 바로 재생되게 합니다.
     try {
       var _previewFortune = generateFortuneReading(lastData);
-      primeSummaryIdx(_previewFortune.overallIdx || 0);
+      primeSummaryIdx(_previewFortune.overallIdx || 0, _previewFortune.mode === 'daily' ? dailyEls : summaryEls);
     } catch (e) {}
 
     // 낙관 쾅 — 인주 도장이 찍히는 연출(방울은 핸들러 첫 줄에서 이미 즉시 재생했습니다)
@@ -4394,6 +4523,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
     var samjae = calcSamjae(BRANCHES[zIdx], yearInfo.year);
 
     return {
+      mode: 'year',
       year: yearInfo,
       zodiac: z,
       hour: hour,
@@ -4420,6 +4550,551 @@ body[data-scene="4"] #embers{ opacity:.4; }
   }
 
   /* =====================================================
+     ☀️ 오늘의 점사 — Asia/Seoul 오늘의 60갑자 일진 × 그대의 띠·생년/생일 오행 상성 계산
+     -----------------------------------------------------
+     · 일진·오행 계산은 fortune-shorts/src/ganji.py 와 같은 공식(2000-01-01 = 무오(54) 기준)
+     · 지지 상성 우선순위: 본명일 > 육합 > 삼합 > 상충 > 형 > 해 > 파 > 평 (ganji.py 와 동일)
+     · 천간 오행 상성: 상생(오늘이 나를 도움) · 비화(같은 기운) · 설기(내가 흘려보냄) · 극(서로 누름)
+     · 결과: [오늘의 총운] · [오늘의 재물·일운] · [오늘의 인연·건강] · [오늘 꼭 챙길 개운 처방]
+     · 같은 사람·같은 날(Asia/Seoul)은 늘 같은 점사, 날짜가 바뀌면 일진·상성이 바뀌어 점사도 달라진다.
+     ===================================================== */
+  var ELEM_META = {
+    wood:  { key: 'wood',  ko: '목', hanja: '木', name: '나무', flavor: '싹이 돋고 뻗어 나가는 나무의 기운이라네', colorName: '연둣빛', colorHex: '#7fa650', dirs: ['동쪽', '남동쪽'], nums: [3, 8] },
+    fire:  { key: 'fire',  ko: '화', hanja: '火', name: '불',   flavor: '밝게 타오르며 위로 오르는 불의 기운이라네', colorName: '붉은빛', colorHex: '#b33a2a', dirs: ['남쪽'], nums: [2, 7] },
+    earth: { key: 'earth', ko: '토', hanja: '土', name: '흙',   flavor: '가운데서 묵직하게 받쳐 주는 흙의 기운이라네', colorName: '황금빛', colorHex: '#d8a520', dirs: ['남서쪽', '북동쪽'], nums: [5, 10] },
+    metal: { key: 'metal', ko: '금', hanja: '金', name: '쇠',   flavor: '단단하게 매듭짓고 거두는 쇠의 기운이라네', colorName: '은빛', colorHex: '#8a8f99', dirs: ['서쪽', '북서쪽'], nums: [4, 9] },
+    water: { key: 'water', ko: '수', hanja: '水', name: '물',   flavor: '낮은 곳을 채우며 흐르는 물의 기운이라네', colorName: '쪽빛', colorHex: '#2f5d9c', dirs: ['북쪽'], nums: [1, 6] }
+  };
+  var ELEM_GEN = { wood: 'fire', fire: 'earth', earth: 'metal', metal: 'water', water: 'wood' };  // 상생: 목생화 화생토 토생금 금생수 수생목
+  var ELEM_KEUK = { wood: 'earth', earth: 'water', water: 'fire', fire: 'metal', metal: 'wood' }; // 상극: 목극토 토극수 수극화 화극금 금극목
+  var ELEM_ORDER = ['wood', 'fire', 'earth', 'metal', 'water'];
+
+  // 지지 상성 쌍 — fortune-shorts/src/ganji.py 와 같은 목록·표기 순서
+  var BR_PAIRS = {
+    yukhap: [[0, 1], [2, 11], [3, 10], [4, 9], [5, 8], [6, 7]],
+    chung:  [[0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11]],
+    hyeong: [[0, 3], [2, 5], [5, 8], [2, 8], [1, 10], [7, 10], [1, 7]],
+    hae:    [[0, 7], [1, 6], [2, 5], [3, 4], [8, 11], [9, 10]],
+    pa:     [[0, 9], [1, 4], [2, 11], [3, 6], [5, 10], [7, 8]]
+  };
+  var BR_SAMHAP = [[8, 0, 4], [11, 3, 7], [2, 6, 10], [5, 9, 1]]; // 신자진 · 해묘미 · 인오술 · 사유축
+  function dailyPairLabels(pairs, suffix) {
+    var m = {};
+    pairs.forEach(function (p) {
+      m[Math.min(p[0], p[1]) + '-' + Math.max(p[0], p[1])] = BRANCHES[p[0]] + BRANCHES[p[1]] + ' ' + suffix;
+    });
+    return m;
+  }
+  var BR_YUKHAP_LABELS = dailyPairLabels(BR_PAIRS.yukhap, '육합');
+  var BR_CHUNG_LABELS = dailyPairLabels(BR_PAIRS.chung, '상충');
+  var BR_HYEONG_LABELS = dailyPairLabels(BR_PAIRS.hyeong, '형');
+  var BR_HAE_LABELS = dailyPairLabels(BR_PAIRS.hae, '해');
+  var BR_PA_LABELS = dailyPairLabels(BR_PAIRS.pa, '파');
+
+  // 지지 상성 판정 — ganji.py zodiac_relation 과 같은 우선순위(본명일 > 육합 > 삼합 > 상충 > 형 > 해 > 파 > 평)
+  function branchRelationInfo(d, z) {
+    var key = Math.min(d, z) + '-' + Math.max(d, z);
+    if (d === z) {
+      return { key: 'same', name: '본명일', grade: '○', score: 2, label: '내 띠 날(' + BRANCHES[d] + '일)',
+        summary: '오늘의 일진이 내 띠와 같아 기운과 존재감이 살아나는 날' };
+    }
+    if (BR_YUKHAP_LABELS[key]) {
+      return { key: 'yukhap', name: '육합', grade: '○', score: 3, label: BR_YUKHAP_LABELS[key],
+        summary: '오늘의 기운과 단짝처럼 잘 맞아 귀인·협력이 따르는 날' };
+    }
+    for (var i = 0; i < BR_SAMHAP.length; i++) {
+      var g = BR_SAMHAP[i];
+      if (g.indexOf(d) !== -1 && g.indexOf(z) !== -1) {
+        var gs = g.map(function (x) { return BRANCHES[x]; }).join('');
+        return { key: 'samhap', name: '삼합', grade: '○', score: 2, label: gs + ' 삼합',
+          summary: '세 기운이 한 방향으로 모여 추진력과 성취가 잘 붙는 날' };
+      }
+    }
+    if (BR_CHUNG_LABELS[key]) {
+      return { key: 'chung', name: '상충', grade: '!', score: -3, label: BR_CHUNG_LABELS[key],
+        summary: '정반대 기운이 부딪히는 날이라 말실수·이동·성급한 결정을 피할 날' };
+    }
+    if (BR_HYEONG_LABELS[key]) {
+      return { key: 'hyeong', name: '형', grade: '!', score: -2, label: BR_HYEONG_LABELS[key],
+        summary: '기운이 다소 엇갈려 사소한 오해나 컨디션·약속을 한 번 더 살필 날' };
+    }
+    if (BR_HAE_LABELS[key]) {
+      return { key: 'hae', name: '해', grade: '!', score: -2, label: BR_HAE_LABELS[key],
+        summary: '기운이 다소 엇갈려 사소한 오해나 컨디션·약속을 한 번 더 살필 날' };
+    }
+    if (BR_PA_LABELS[key]) {
+      return { key: 'pa', name: '파', grade: '△', score: -1, label: BR_PA_LABELS[key],
+        summary: '기운이 살짝 어긋나 일정·지출을 여유 있게 조정하면 좋은 날' };
+    }
+    var a = Math.min(d, z), b = Math.max(d, z);
+    return { key: 'pyeong', name: '평', grade: '△', score: 0, label: BRANCHES[a] + BRANCHES[b] + ' 평',
+      summary: '크게 부딪히지 않아 하던 일을 차분히 정리하기 좋은 무난한 날' };
+  }
+
+  // 천간 오행 상성 — 오늘 일진의 천간 오행(T) × 그대 생일 일간 오행(M)
+  function elemRelationInfo(tKey, mKey) {
+    var T = ELEM_META[tKey], M = ELEM_META[mKey];
+    if (tKey === mKey) {
+      return { key: 'bihwa', cat: 'bihwa', ko: '비화', hanja: '比和', label: M.ko + M.ko + ' 비화(比和)',
+        phrase: '같은 ' + M.name + ' 기운끼리 힘을 보태는 비화(比和)라네',
+        desc: '오늘의 ' + T.name + ' 기운과 그대의 ' + M.name + ' 기운이 같은 결이라, 기운이 겹쳐 힘이 솟는 날이지.' };
+    }
+    if (ELEM_GEN[tKey] === mKey) {
+      return { key: 'saeng', cat: 'saeng', ko: '상생', hanja: '相生', label: T.hanja + '生' + M.hanja + '(' + T.ko + '생' + M.ko + ')',
+        phrase: '오늘의 ' + T.name + ' 기운이 그대의 ' + M.name + ' 기운을 키워 주는 상생(相生)이라네',
+        desc: '오늘의 ' + T.ko + '(' + T.hanja + ') 기운이 그대의 ' + M.ko + '(' + M.hanja + ') 기운을 낳아 주니, 하늘이 그대를 돕는 날이지.' };
+    }
+    if (ELEM_GEN[mKey] === tKey) {
+      return { key: 'seolgi', cat: 'seolgi', ko: '설기', hanja: '洩氣', label: M.hanja + '生' + T.hanja + '(' + M.ko + '생' + T.ko + ')',
+        phrase: '그대의 ' + M.name + ' 기운이 오늘의 ' + T.name + ' 기운으로 흘러나가는 설기(洩氣)라네',
+        desc: '그대의 ' + M.ko + '(' + M.hanja + ') 기운이 오늘의 ' + T.ko + '(' + T.hanja + ') 기운으로 새어 나가니, 기운을 아껴 쓰는 날이지.' };
+    }
+    if (ELEM_KEUK[tKey] === mKey) {
+      return { key: 'geuk-in', cat: 'geuk', ko: '극', hanja: '剋', label: T.hanja + '剋' + M.hanja + '(' + T.ko + '극' + M.ko + ')',
+        phrase: '오늘의 ' + T.name + ' 기운이 그대의 ' + M.name + ' 기운을 누르는 극(剋)이라네',
+        desc: '오늘의 ' + T.ko + '(' + T.hanja + ') 기운이 그대의 ' + M.ko + '(' + M.hanja + ') 기운을 누르니, 마음과 몸을 한 박자 늦추어야 하는 날이지.' };
+    }
+    return { key: 'geuk-a', cat: 'geuk', ko: '극', hanja: '剋', label: M.hanja + '剋' + T.hanja + '(' + M.ko + '극' + T.ko + ')',
+      phrase: '그대의 ' + M.name + ' 기운이 오늘의 ' + T.name + ' 기운을 눌러 다스리는 극(剋)이라네',
+      desc: '그대의 ' + M.ko + '(' + M.hanja + ') 기운이 오늘의 ' + T.ko + '(' + T.hanja + ') 기운을 눌러 다스리니, 부딪힘을 이겨 내면 재물과 성취가 따르는 날이지.' };
+  }
+
+  var ELEM_REL_SCORE = { saeng: 3, bihwa: 2, seolgi: -1, 'geuk-in': -2, 'geuk-a': 0 };
+  function yearElemBonus(tKey, yKey) {
+    if (tKey === yKey) return 1;
+    if (ELEM_GEN[tKey] === yKey) return 1;
+    if (ELEM_KEUK[tKey] === yKey) return -1;
+    return 0;
+  }
+  function dailyGradeFromScore(score) {
+    if (score >= 5) return { key: 'dae', cls: 'g-dae', ko: '대길', hanja: '大吉', phrase: '대길(大吉)', tail: '기운이 활짝 트이는 날이니, 겁내지 말고 좋은 일에 한 걸음 나서 보게.' };
+    if (score >= 2) return { key: 'gil', cls: 'g-gil', ko: '길', hanja: '吉', phrase: '길(吉)', tail: '흐름이 순한 날이니, 하던 일을 밀고 나가기 좋네.' };
+    if (score >= -1) return { key: 'pyeong', cls: 'g-pyeong', ko: '무난', hanja: '平', phrase: '무난(平)', tail: '무난한 날이니, 욕심내지 않고 하루를 고르게 보내면 좋네.' };
+    if (score >= -4) return { key: 'juui', cls: 'g-juui', ko: '조심', hanja: '慎', phrase: '조심(慎)', tail: '조금 조심하는 마음으로 하루를 보내면 탈 없이 지나갈 것이네.' };
+    return { key: 'gyeonggye', cls: 'g-gyeonggye', ko: '경계', hanja: '戒', phrase: '각별히 조심(戒)', tail: '각별히 몸과 말을 아끼고 큰일은 미뤄 두게.' };
+  }
+
+  // Scene 4 동자 짧은 조언 음성 5종 — overallIdx 0~4 (상생·비화·설기·극·충)
+  var DAILY_CATS = [
+    { idx: 0, key: 'saeng',  ko: '상생', hanja: '相生', title: '상생(相生)의 날',  short: '오늘의 기운이 그대를 키워 주는 날', audio: './audio/daily_0.mp3' },
+    { idx: 1, key: 'bihwa',  ko: '비화', hanja: '比和', title: '비화(比和)의 날',  short: '같은 기운이 나란히 모여 힘이 솟는 날', audio: './audio/daily_1.mp3' },
+    { idx: 2, key: 'seolgi', ko: '설기', hanja: '洩氣', title: '설기(洩氣)의 날', short: '그대의 기운이 밖으로 흐르는 날', audio: './audio/daily_2.mp3' },
+    { idx: 3, key: 'geuk',   ko: '극',   hanja: '剋',  title: '극(剋)의 날',     short: '기운이 서로 누르며 긴장이 도는 날', audio: './audio/daily_3.mp3' },
+    { idx: 4, key: 'chung',  ko: '충',   hanja: '沖',  title: '충(沖)의 날',     short: '정반대 기운이 부딪히는 날', audio: './audio/daily_4.mp3' }
+  ];
+
+  // 오늘의 점사 문장 풀 — 상성 5종별로 댕기 동자 말투(하게체/하오체)
+  var DAILY_TEXT = {
+    saeng: {
+      flavor: [
+        '오늘의 기운이 그대를 살찌워 주는 상생의 날이라, 어제 막혀 있던 일도 술술 풀려날 것이네.',
+        '하늘이 그대 편을 들어 주는 날이지. 누군가 내미는 손을 잡으면 일이 생각보다 수월하게 풀릴 것이네.',
+        '오늘은 귀인의 기운이 곁에 머무는 날이라, 먼저 웃으며 인사를 건네는 이에게 복이 따르네.'
+      ],
+      wealth: [
+        '오늘 재물운은 들어오는 쪽이 밝은 날이네. 누군가 권하는 좋은 소식이나 거래가 있다면 귀를 기울여 보게. 다만 기운이 넉넉할수록 지갑이 풀리기 쉬우니, 쓸 돈과 모을 돈을 미리 나누어 두게.',
+        '일운은 귀인의 도움으로 막힌 곳이 트이는 날이라네. 혼자 끙끙대기보다 곁의 지혜를 빌리면 일이 두 배로 수월할 것이네. 들어오는 돈 중 한 몫은 떼어 두는 센스도 잊지 말게.'
+      ],
+      social: [
+        '오늘 인연운은 따뜻한 바람이 부는 날이네. 오래 소식이 없던 사람에게 먼저 안부를 건네면 반가운 답이 돌아올 것이네. 건강은 평소보다 기운이 도는 날이니 미뤄 둔 산책이나 가벼운 운동을 해 보게.',
+        '사람을 대하는 데 마음이 넉넉해지는 날이지. 먼저 손을 내밀면 귀인이 되어 돌아오는 이가 있을 것이네. 몸의 기운도 함께 오르니 미뤄 둔 건강 검진이나 작은 운동을 시작하기 좋네.'
+      ],
+      avoid: ['남의 호의를 함부로 의심하기', '기운이 좋다고 약속을 지나치게 많이 잡기', '작은 감사 인사를 아끼기', '들뜬 마음에 큰 결제를 서두르기'],
+      quote: ['오늘은 그대가 웃으면 복이 먼저 찾아오는 날이라네!', '귀인은 먼 데 있지 않네. 오늘은 곁에 있는 사람부터 챙겨 보게!', '기운이 도울 때 한 걸음 내디디면 열 걸음의 수고가 줄어든다네!'],
+      totalGuide: [
+        '먼저 손을 내밀어 인사를 건네는 사람이 오늘의 귀인을 붙잡는다네. 약속은 하나만 늘려 두고, 남는 시간은 쉬며 기운을 나누게.',
+        '고맙다는 말을 아끼지 말고, 도움받은 일은 메모해 두게. 오늘 받은 인연이 한 달 뒤 큰 길로 돌아올 것이네.'
+      ],
+      totalSecret: [
+        '아침에 따뜻한 물 한 잔을 마시고 창을 열어 새 공기를 들이마시게. 문이 열리면 귀인의 기운도 함께 들어온다네.',
+        '오늘 받은 도움을 다른 사람에게 한 번 더 건네 보게. 흐르는 물처럼 도는 덕이 그대로 그대에게 돌아온다네.'
+      ],
+      wealthItems: {
+        moneyIn: ['들어오는 돈은 귀인의 말에서 시작되는 날이네. 미뤄 둔 정산·청구·마무리 금액을 오전 중에 한 번 챙겨 보게.', '들어오는 쪽이 밝은 날이니 좋은 소식은 열린 마음으로 받아 두게. 다만 조건은 꼭 확인하고 받게.'],
+        moneyOut: ['지갑은 넉넉하지만 쓰는 곳이 넓어질 수 있으니, 큰 결제는 하루 묵혀 두었다가 다시 보게.', '작은 것으로 베풀고 큰 지출은 미뤄 두게. 순서만 지키면 돈이 새지 않는다네.'],
+        deal: ['거래나 부탁은 받는 쪽이 되어도 좋은 날이네. 조건을 확인하고 고맙게 받아 두면 일이 매끄럽게 흘러갈 것이네.', '곁의 손을 빌리면 일이 두 배로 수월하네. 혼자 하려는 욕심만 접으면 거래가 잘 풀린다네.'],
+        focus: ['집중이 잘되는 날이니 미뤄 둔 보고서·정산처럼 다른 사람의 도움이 필요한 일을 오전에 털어 두게.', '도움을 요청하기 좋은 날이네. 막힌 일이 있으면 혼자 끙끙대지 말고 오전에 말을 꺼내게.'],
+        guide: ['오늘 들어온 돈의 한 몫은 손대지 않는 통장에 넣어 두면 그대로 복이 되돌아온다네.', '받은 것을 두 사람에게 나누어 보게. 나눌수록 오늘의 귀인운이 커진다네.'],
+        secret: ['지갑 안쪽에 쓰지 않는 동전 한 닢을 넣어 두게. 오늘의 귀인운이 재물에 머문다네.', '통장을 한 번 정돈하고, 들어온 돈에 고맙다고 말해 보게. 재물은 인사 잘하는 곳에 머문다네.']
+      },
+      socialItems: {
+        partner: ['연인·배우자에게 먼저 다정한 말 한마디를 건네 보게. 오늘의 말은 평소보다 고맙게 들릴 것이네.', '귀인은 곁의 사람에게서도 옵니다. 연인·배우자에게 고마운 일 하나를 말해 보게.'],
+        family: ['가족의 부탁을 오늘은 들어주게. 작은 도움이 집안의 기운을 크게 살린다네.', '부모·형제에게 먼저 안부를 물어 보게. 오늘의 따뜻한 말이 가족의 기운을 살린다네.'],
+        colleague: ['동료·손님의 제안을 흥미롭게 들어 보면 좋은 협력이 따라올 것이네.', '윗사람이나 동료의 말을 귀담아들으면 귀인이 되어 돌아올 것이네.'],
+        body: ['기운이 도는 날이니 가볍게 걷거나 목과 어깨를 풀어 주면 몸이 한결 가볍다네.', '몸이 가벼운 날이니 미뤄 둔 산책이나 스트레칭을 해 보게. 기운이 잘 돈다네.'],
+        guide: ['먼저 손 내미는 사람이 오늘의 복을 가져간다네. 고맙다는 말은 크게 하게.', '받을 도움이 있으면 사양하지 말고 기쁘게 받게. 오늘은 받는 것도 복이 되는 날이네.'],
+        secret: ['따뜻한 차 한 잔을 두 잔 나누어 마시게. 나누는 잔이 인연을 더 깊게 한다네.', '고마운 사람에게 짧은 안부 문자를 한 통 보내 보게. 귀인의 씨앗이 된다네.']
+      },
+      remedyGuide: [
+        '오늘의 행운의 색을 한 가지라도 몸에 걸치거나 지니고 다니게. 물 한 잔을 천천히 마시며 하루를 시작하면 기운이 잘 흐른다네.',
+        '아침에 창을 열어 새 공기를 세 번 들이마시고, 고마운 일 하나를 입 밖으로 말해 보게. 오늘의 상생 기운이 더해진다네.'
+      ],
+      remedySecret: [
+        '문 앞을 쓸어 두거나 신발을 가지런히 놓고 나서게. 귀인을 맞을 자리가 맑아진다네.',
+        '오늘 받은 도움을 다른 이에게 한 번 더 건네면 복이 두 배로 돌아온다네.'
+      ]
+    },
+    bihwa: {
+      flavor: [
+        '오늘은 그대와 같은 기운이 나란히 모이는 비화의 날이라, 힘이 솟고 자신감이 차오를 것이네.',
+        '같은 기운끼리 모이니 뜻이 맞는 벗과 손을 맞잡으면 혼자보다 두 배로 수월한 날이지.',
+        '추진력이 좋은 날이네. 다만 같은 기운끼리 부딪히면 고집이 세지니, 남의 말을 끝까지 들어 보게.'
+      ],
+      wealth: [
+        '오늘 재물운은 손발이 맞는 사람과 머리를 맞대면 트이는 날이네. 미뤄 둔 일을 하나 꺼내고, 동료와 역할을 나누어 보게. 작은 경쟁은 오히려 재물을 부르는 약이 되지.',
+        '일운은 추진력이 앞서는 날이라, 벌여 둔 일을 밀어붙이기 좋네. 다만 내 고집만 앞세우면 길이 막히니, 결정 전에 한 사람의 말을 더 들어 보게.'
+      ],
+      social: [
+        '인연운은 뜻이 맞는 벗과 어깨를 나란히 하기 좋은 날이라네. 연인·동료 모두 솔직하게 마음을 나누면 사이가 더욱 돈독해질 것이네. 몸은 힘이 넘치니 가볍게 움직여 보게.',
+        '사람을 대하는 데 자신감이 살아나는 날이지. 먼저 말을 건 사람과 기분 좋게 통하는 인연이 생길 것이네. 건강은 활력이 좋은 날이니 몸을 움직여 두면 저녁 잠이 깊어질 것이네.'
+      ],
+      avoid: ['내 말만 옳다고 밀어붙이기', '같은 기운에 취해 무리하게 몸 쓰기', '작은 경쟁에 감정을 싣기', '결정을 밤늦게까지 끌기'],
+      quote: ['오늘은 그대답게 나서 보게. 같은 기운이 힘을 보태 줄 것이네!', '동료와 손을 맞잡으면 두 배의 결실이 따른다네!', '고집을 반만 접으면 길이 둘로 열린다네!'],
+      totalGuide: [
+        '결정은 낮에 하고, 내 말을 세 번 듣기 전에는 반박하지 말게. 같은 기운끼리 부딪히지 않으면 오늘은 참 수월한 날이네.',
+        '벗과 손을 맞잡아 보게. 혼자 하던 일을 나누면 속도도 두 배, 기분도 두 배일 것이네.'
+      ],
+      totalSecret: [
+        '오늘은 거울 앞에서 웃으며 반드시 지킬 목표 하나만 말해 보게. 말로 세운 결심이 기운을 더한다네.',
+        '같은 시간에 같은 습관을 지닌 사람과 차 한 잔 나누어 보게. 비화의 기운이 더해진다네.'
+      ],
+      wealthItems: {
+        moneyIn: ['들어오는 돈은 함께 일한 몫에서 나오는 날이네. 정산할 금액이 있으면 오늘 안에 말해 두게.', '손발이 맞는 사람과 나누는 일에서 수입이 따른다네. 이익 배분은 미리 정해 두게.'],
+        moneyOut: ['경쟁심에 휩쓸려 남보다 먼저 사 버리지 말게. 같은 물건이라도 하루 뒤에 비교해 보게.', '같이 쓰는 돈은 기준을 정해 두게. 기분에 따라 쓰면 지갑이 빨리 가벼워진다네.'],
+        deal: ['동료·거래처와 조건을 나누어 적어 두면 일이 깔끔하게 매듭지어진다네.', '역할을 둘로 나눠 보게. 손발이 맞으면 같은 시간에 두 배가 된다네.'],
+        focus: ['집중력이 좋은 날이니 미뤄 둔 일 하나를 오전에 먼저 끝내 두게.', '벌여 둔 일을 밀어붙이기 좋은 날이네. 다만 결정 전에 한 사람의 말을 더 들어 보게.'],
+        guide: ['역할을 둘로 나눠 보게. 손발이 맞으면 같은 시간에 두 배가 된다네.', '같은 목표를 가진 사람과 계획을 맞춰 보게. 비화의 힘이 거래를 키운다네.'],
+        secret: ['함께 쓰는 펜이나 노트를 정돈해 두게. 비화의 기운이 일을 돕는다네.', '오늘은 지출을 적어 보게. 같은 기운끼리 비교하면 새는 돈을 빨리 찾는다네.']
+      },
+      socialItems: {
+        partner: ['연인과는 같은 관심사로 이야기를 꺼내 보게. 말이 잘 통하는 날이네.', '연인·배우자와 같은 것을 함께 해 보게. 같은 기운이 사이를 돈독하게 한다네.'],
+        family: ['가족 중 누군가와 맛있는 것을 나누어 먹으면 집안 기운이 모인다네.', '가족과 같은 시간을 보내 보게. 같은 기운끼리 모이면 집안이 환해진다네.'],
+        colleague: ['동료의 의견을 먼저 묻고 맞장구쳐 보게. 신뢰가 커지는 날이네.', '동료와 손을 맞잡으면 일이 두 배로 수월하네. 작은 경쟁은 웃으며 넘기게.'],
+        body: ['힘이 넘치는 날이니 평소보다 조금 더 걸어 보게. 무리한 무게 들기는 삼가게.', '활력이 좋은 날이네. 가볍게 땀을 흘려 두면 저녁 잠이 깊어질 것이네.'],
+        guide: ['다투던 사람이 있으면 오늘 먼저 웃으며 말을 걸어 보게. 같은 기운은 잘 통하는 법이네.', '내 의견만 앞세우지 말고, 한 사람의 말을 끝까지 들어 보게. 고집을 반만 접으면 길이 열린다네.'],
+        secret: ['좋아하는 음악을 함께 듣거나 같은 차를 나누어 마시게. 기운이 맞아떨어진다네.', '거울 앞에서 웃으며 오늘의 목표를 한 번 말해 보게. 자신감이 기운을 더한다네.']
+      },
+      remedyGuide: [
+        '오늘의 색을 몸에 지니고, 평소 미뤄 둔 운동복을 꺼내 보게. 같은 기운으로 몸을 움직이면 기분까지 맑아진다네.',
+        '가까운 사람과 같은 시간에 같은 일을 해 보게. 맞는 손발이 오늘의 개운법이라네.'
+      ],
+      remedySecret: [
+        '거울을 한 번 깨끗이 닦고 나서게. 같은 기운을 비추면 자신감이 맑아진다네.',
+        '오늘은 좋아하는 향 한 가지를 주머니에 두고 다니게. 기운이 또렷해진다네.'
+      ]
+    },
+    seolgi: {
+      flavor: [
+        '오늘은 그대의 기운이 밖으로 흘러나가는 설기의 날이라, 말과 생각을 풀어 내기 좋고 마음이 한결 가벼워질 것이네.',
+        '표현이 잘되는 날이지. 글을 쓰거나 이야기를 나누면 막혀 있던 생각이 술술 풀릴 것이네.',
+        '기운이 새는 날이니 미뤄 둔 일을 오전에 끝내고, 저녁에는 몸을 아끼는 것이 상책이네.'
+      ],
+      wealth: [
+        '오늘 재물운은 나가는 쪽이 조금 넓어지는 날이네. 베풀 일이 있다면 기운에 맞게 베풀고, 내 몫은 따로 떼어 두게. 충동구매는 장바구니에 담아 두고 하루 뒤에 다시 보게.',
+        '일운은 생각을 밖으로 꺼내 놓기 좋은 날이라네. 기획이나 글쓰기, 설명이 필요한 일은 오전에 매듭짓게. 큰 지출은 한 박자 늦추면 지갑이 든든할 것이네.'
+      ],
+      social: [
+        '인연운은 말 한마디가 마음을 여는 날이라네. 연인·친구와 이야기를 나누면 서운함이 풀릴 것이네. 건강은 기운이 나가는 날이니 저녁에 몸이 노곤할 수 있으니 이른 잠을 청하게.',
+        '사람들에게 표현이 잘 통하는 날이지. 고맙다는 말을 아끼지 말고, 동료에게 부탁할 일도 정중히 말해 보게. 몸은 목과 어깨가 뻣뻣해지기 쉬우니 자주 늘여 주게.'
+      ],
+      avoid: ['기운에 맞지 않게 지갑을 활짝 열기', '늦은 밤까지 말과 생각을 쏟아 내기', '피곤한데 무리해 운동까지 하기', '남의 부탁을 거절하지 못하고 다 떠맡기'],
+      quote: ['오늘은 말로 마음을 풀어 보게. 밖으로 나온 기운이 가벼움을 부른다네!', '베풀되 내 몫은 꼭 챙겨 두게. 그게 설기의 지혜라네!', '해 질 무렵에는 말을 줄이고 몸을 쉬게!'],
+      totalGuide: [
+        '중요한 일은 오전에 끝내고, 오후에는 어려운 결정을 미뤄 두게. 기운이 나가는 날은 힘보다 순서가 잘하는 날이네.',
+        '생각이 많아지면 노트에 적어 밖으로 꺼내 보게. 글로 꺼낸 기운은 곧 가벼워진다네.'
+      ],
+      totalSecret: [
+        '저녁에 미지근한 물로 목을 적시고 일찍 눕게. 새어 나간 기운이 잠으로 채워진다네.',
+        '오늘 베푼 것을 내일 기대하지 말게. 바람처럼 흘러간 것이 다시 돌아온다네.'
+      ],
+      wealthItems: {
+        moneyIn: ['들어오는 돈보다 나가는 돈을 먼저 챙겨 보게. 미뤄 둔 세금·납부·구독료를 오전에 한 번 점검하게.', '들어올 돈은 한 박자 늦게 들어올 수 있으니, 오늘은 지출을 다스리는 쪽에 힘을 쓰게.'],
+        moneyOut: ['장바구니에 담고 하루 자고 보게. 설기날의 지출은 절반은 필요 없는 물건이 된다네.', '베풀 일이 있으면 기운에 맞게 베풀고, 충동구매는 하루 묵혀 두게.'],
+        deal: ['부탁받은 일은 할 수 있는 것만 정중히 골라 받게. 다 떠맡으면 기운이 금세 샌다네.', '기획·글쓰기·설명이 필요한 일은 오전에 매듭짓게. 오후에는 마음을 편히 가라앉히게.'],
+        focus: ['글쓰기·기획·설명은 오전에 집중해 마무리하게. 오후에는 마음을 편히 가라앉히게.', '생각이 많아지면 노트에 적어 밖으로 꺼내 보게. 글로 꺼낸 생각이 일을 풀어 준다네.'],
+        guide: ['들어온 돈의 한 몫은 손대지 않는 곳에 넣어 두게. 베풀 때도 기준을 세워야 복이 된다네.', '쓸 돈과 나눌 돈을 먼저 나누어 두게. 기준이 있으면 베풀어도 기운이 새지 않는다네.'],
+        secret: ['지갑 안의 영수증을 정리해 두게. 나가는 돈이 보이면 새는 곳을 막을 수 있다네.', '오늘은 물 한 잔을 천천히 마시며 지출을 한 번 적어 보게. 새는 돈을 찾아낸다네.']
+      },
+      socialItems: {
+        partner: ['연인에게 고마웠던 일을 한 가지 말해 보게. 표현이 마음을 데운다네.', '연인·배우자와 이야기를 나누면 서운함이 풀릴 것이네. 말은 부드럽게 건네게.'],
+        family: ['가족과 함께 식사를 나누면 속이 편안해진다네. 과식만 조심하게.', '가족에게 고맙다는 말을 한 번 크게 해 보게. 표현이 집안을 데운다네.'],
+        colleague: ['동료에게 부탁할 일은 자세히 설명하면 잘 도와줄 것이네.', '동료의 고민을 들어 주면 신뢰가 쌓인다네. 다만 다 떠맡지는 말게.'],
+        body: ['목과 어깨를 가볍게 풀고 물을 자주 마시게. 저녁에는 일찍 쉬게.', '기운이 새는 날이니 늦은 밤까지 무리하지 말고 이른 잠을 청하게.'],
+        guide: ['말을 많이 해야 하는 날일수록 상대의 말을 끝까지 들어 보게.', '서운한 일은 그날 안에 부드럽게 말로 풀되, 늦은 밤까지 끌지 말게.'],
+        secret: ['잠들기 전 오늘 흘려보낸 말을 한 줄 적어 보게. 가벼워진 마음이 잘 들 것이다.', '미지근한 물로 목을 적시고 일찍 누워 보게. 새어 나간 기운이 잠으로 채워진다네.']
+      },
+      remedyGuide: [
+        '오늘의 색을 지니고, 따뜻한 물을 천천히 마시며 호흡을 길게 해 보게. 새어 나가는 기운이 고여 채워진다네.',
+        '해 질 무렵 짧게 걸으며 오늘 베푼 일을 떠올려 보게. 흘려보낸 기운이 다시 돌아올 자리가 생긴다네.'
+      ],
+      remedySecret: [
+        '잠들기 전 미지근한 물로 발을 씻어 보게. 새어 나간 기운이 잠으로 채워진다네.',
+        '오늘은 말을 아끼는 시간을 십 분만 가져 보게. 침묵이 기운을 지킨다네.'
+      ]
+    },
+    geuk: {
+      flavor: [
+        '오늘은 기운이 서로 누르는 극의 날이라, 마음이 조급해지고 일이 꼬이기 쉬우니 말과 걸음을 한 박자 늦추게.',
+        '긴장이 도는 날이네. 다만 누르는 자리에 서면 오히려 재물과 성취가 따르니, 지갑을 단단히 쥐고 쌓아 온 것을 지키는 데 힘을 쓰게.',
+        '오늘은 큰 결정을 미루는 것이 지혜라네. 중요한 일은 하루 자고 나서 결정하고, 서운한 말은 그날로 흘려보내게.'
+      ],
+      wealth: [
+        '오늘 재물운은 지키는 싸움이 이기는 날이네. 큰 지출이나 보증·투자는 미뤄 두고, 미뤄 둔 납부나 정산을 챙겨 쌓아 온 것을 지키게.',
+        '일운은 압박과 기회가 함께 오는 날이라네. 서두른 결정이 일을 꼬이게 할 수 있으니 하루 자고 답하게. 지갑을 단단히 쥐면 오히려 손에 쥔 것이 단단해질 것이네.'
+      ],
+      social: [
+        '인연운은 말 한마디가 오해로 번지기 쉬운 날이네. 감정이 오르면 답을 미루고 하루 뒤에 전하게. 몸은 긴장이 쌓여 목·어깨와 속이 먼저 신호를 보낼 수 있으니, 따뜻한 물로 몸을 풀고 이른 잠을 청하게.',
+        '사람을 대할 때 한 박자 쉬어 가는 것이 좋은 날이지. 가까운 사람과의 다툼은 한 걸음 물러서면 길이 열릴 것이네. 식사는 천천히, 늦은 밤 술자리는 줄이게.'
+      ],
+      avoid: ['서두른 결정과 큰 지출', '감정이 오른 채로 대답 보내기', '남의 말을 옮겨 구설 만들기', '늦은 밤 과음과 과식'],
+      quote: ['오늘은 하루 자고 결정해도 늦지 않다네. 지키는 자가 이기는 날이지!', '한 박자 늦추면 길이 보인다네. 서두르지 말게!', '지갑을 단단히 쥐어라. 오늘은 지키는 것이 이기는 날이네!'],
+      totalGuide: [
+        '큰 결정은 하루 자고 나서 내리고, 서류와 계약서는 서명 전에 두 번 읽게. 오늘은 속도보다 확인이 복을 지킨다네.',
+        '말문이 열리려 할 때 숨을 세 번 고르게. 오늘은 한 박자 늦춘 말이 사람을 지킨다네.'
+      ],
+      totalSecret: [
+        '아침에 미지근한 소금물로 세수하거나 손목을 씻어 보게. 누르는 기운이 조금 풀린다네.',
+        '오늘은 지갑을 정돈하고 영수증을 버리게. 비어 있는 지갑에 재물이 머문다네.'
+      ],
+      wealthItems: {
+        moneyIn: ['들어오는 돈은 서두르지 않고 받을 것을 정확히 받아야 한다네. 미뤄 둔 정산·청구를 오늘 챙겨 보게.', '오늘은 받는 것도 천천히, 정확히 확인하고 받게. 서두르면 놓치는 것이 생긴다네.'],
+        moneyOut: ['큰 지출·보증·충동구매는 하루 미뤄 두게. 오늘 지갑을 지키면 그것이 곧 재물이 된다네.', '쓸 돈과 묶어 둘 돈을 먼저 나누게. 지키는 쪽에 힘을 쓰면 손에 쥔 것이 단단해진다네.'],
+        deal: ['계약서와 조건은 두 번 읽고, 구두 약속은 글로 남겨 두게. 서명은 하루 뒤가 안전하네.', '거래처나 윗사람의 말은 한 번 더 확인하게. 서두른 대답이 일을 꼬이게 할 수 있네.'],
+        focus: ['집중이 흔들리기 쉬운 날이니 가장 중요한 일 하나만 골라 오전에 해 두게.', '일이 자꾸 꼬이면 가장 작은 일 하나부터 차분히 매듭지어 보게.'],
+        guide: ['쌓아 온 저축·비상금을 확인하고 한 몫은 묶어 두게. 오늘은 버는 쪽보다 지키는 쪽이 강하네.', '큰 지출은 하루 자고 다시 보게. 지키는 싸움이 이기는 날이네.'],
+        secret: ['지갑 안쪽 주머니에 동전 한 닢을 넣어 두게. 새는 돈을 막아 준다네.', '오늘은 지갑을 정돈하고 영수증을 버리게. 비어 있는 지갑에 재물이 머문다네.']
+      },
+      socialItems: {
+        partner: ['연인과 다툼이 나려 하면 먼저 숨을 고르고 하루 뒤에 이야기하게.', '연인·배우자의 말이 날카롭게 들려도 바로 받아치지 말게. 오늘은 한 박자 쉬어 가는 것이 복이네.'],
+        family: ['가족의 말이 서운하게 들려도 바로 받아치지 말게. 오늘은 한 박자 쉬어 가는 것이 복이네.', '가족과의 식사는 천천히, 늦은 밤 술자리는 줄이게. 속이 먼저 신호를 보낸다네.'],
+        colleague: ['동료·손님과의 약속은 시간을 넉넉히 잡고 한 번 더 확인하게.', '윗사람의 말은 한 번 더 확인하고 움직이게. 서두른 대답이 일을 꼬이게 할 수 있네.'],
+        body: ['목과 어깨, 속이 먼저 신호를 보내니 따뜻한 물로 몸을 풀고 일찍 쉬게.', '긴장이 쌓이기 쉬운 날이니 깊게 숨 쉬고 무리한 운동은 삼가게.'],
+        guide: ['감정이 오르면 답을 미루고 하루 뒤에 전하게. 오늘은 참는 사람이 이긴다네.', '남의 말을 옮기지 말고, 중요한 이야기는 글로 적어 확인하게. 오늘은 구설을 피하는 것이 복이네.'],
+        secret: ['하루 한 번 따뜻한 차를 천천히 마시며 숨을 길게 고르게. 긴장이 풀린다네.', '저녁에는 화면을 잠시 내려놓고 몸을 따뜻하게 해 주게. 마음이 가라앉는다네.']
+      },
+      remedyGuide: [
+        '오늘의 색을 몸에 지니고, 큰 결정은 메모만 해 두게. 내일 아침에 다시 보면 답이 보일 것이네.',
+        '아침에 미지근한 소금물로 세수하고, 지갑을 정돈해 두게. 눌린 기운이 한결 가벼워진다네.'
+      ],
+      remedySecret: [
+        '붉은 실 한 가닥을 손목이나 지갑 속에 지니고 다니게. 액운이 비켜 간다네.',
+        '큰일 앞둔 날에는 신발을 문 안쪽으로 가지런히 놓고 자게. 마음이 정돈된다네.'
+      ]
+    },
+    chung: {
+      flavor: [
+        '오늘은 정반대 기운이 부딪히는 충의 날이라, 크게 벌이기보다 지키는 것이 상책이네.',
+        '오늘은 서두르면 일이 꼬이기 쉬우니, 먼 길이나 큰 계약은 하루 미뤄 두게.',
+        '기운이 부딪히는 날이네. 말실수로 사람을 잃기 쉬우니 대답하기 전에 숨을 세 번 고르게.'
+      ],
+      wealth: [
+        '오늘 재물운은 나가는 돈을 막는 데 힘을 써야 하는 날이네. 큰 지출과 계약·이동은 하루 미뤄 두고, 미뤄 둔 납부·정산을 챙겨 보게. 충돌을 피하기만 하면 손에 쥔 것은 무사히 지켜질 것이네.',
+        '일운은 변화가 크게 흔들리는 날이라네. 작은 일부터 마무리하고, 새로운 결정은 하루 자고 내리게. 지갑을 단단히 쥐고 서두르지 않는 것이 오늘의 재물을 지킨다네.'
+      ],
+      social: [
+        '오늘 인연운은 말 한마디가 부딪힘으로 번지기 쉬운 날이네. 화가 나면 대답을 미루고 하루 뒤에 전하게. 몸은 갑자기 무리하면 다치기 쉬우니, 따뜻하게 몸을 풀고 이른 잠을 청하게.',
+        '가까운 사람과 다툼이 날 수 있으니 한 걸음 물러서면 오히려 길이 열릴 것이네. 몸은 머리와 목, 허리가 뻣뻣해지기 쉬우니 무거운 것은 나누어 들게.'
+      ],
+      avoid: ['먼 길·큰 계약·서두른 결정', '화가 난 채로 말이나 연락 보내기', '무거운 것을 갑자기 들기', '늦은 밤 운전과 과음'],
+      quote: ['오늘은 지키는 것이 이기는 날이라네. 한 걸음 물러서면 길이 열린다네!', '숨을 세 번 고르고 말하게. 오늘은 말실수만 막으면 탈 없이 간다네!', '부딪힘을 기운으로 바꾸어 보게. 일찍 쉬는 것이 오늘의 상책이네!'],
+      totalGuide: [
+        '큰 결정과 먼 길은 하루 미뤄 두게. 어떻게든 오늘 해야 할 일 하나만 골라 조용히 마무리하면 탈 없이 지나갈 것이네.',
+        '가까운 사람과 다툼이 나려 하면 한 걸음 물러서게. 오늘의 물러섬이 내일의 길을 연다네.'
+      ],
+      totalSecret: [
+        '아침에 미지근한 소금물로 세수하거나 집 앞에 소금 한 줌을 뿌려 액운을 털어 내게.',
+        '오늘은 몸을 따뜻하게 하고 일찍 눕게. 부딪힌 기운이 잠으로 가라앉는다네.'
+      ],
+      wealthItems: {
+        moneyIn: ['들어오는 돈은 서두르지 않고 확인부터 하게. 오늘은 받을 것도 천천히, 정확히 받아야 한다네.', '오늘 들어올 돈은 하루 이틀 늦어질 수 있으니 탓하지 말고 확인만 해 두게.'],
+        moneyOut: ['큰 지출·계약·충동구매는 하루 미뤄 두게. 지갑을 단단히 쥐면 부딪힘이 재물로 번지지 않는다네.', '오늘은 지갑을 단단히 쥐고 서두르지 않게. 미뤄 둔 납부나 정산만 챙기면 충분하네.'],
+        deal: ['약속 시간과 장소를 두 번 확인하고, 계약서는 서명 전에 작은 글씨까지 읽게.', '큰 계약과 새로운 결정은 하루 미뤄 두게. 오늘 서두른 결정은 일을 꼬이게 할 수 있네.'],
+        focus: ['일이 자꾸 흔들리면 가장 작은 일 하나부터 마무리하게. 오늘은 서두르지 않는 편이 빠르다네.', '새로운 일을 벌이기보다 하던 일을 조용히 마무리하는 데 힘을 쓰게.'],
+        guide: ['통장과 지갑을 정돈하고, 미뤄 둔 납부를 하나만 챙겨 두게. 지키는 것이 곧 버는 것이네.', '큰 지출과 이동은 하루 미뤄 두게. 오늘은 지키는 쪽에 힘을 쓰면 손에 쥔 것이 무사하네.'],
+        secret: ['지갑 안의 영수증을 버리고 동전 한 닢을 넣어 두게. 새는 돈을 막아 준다네.', '오늘은 충동구매 목록을 적어만 두고 내일 다시 보게. 절반은 필요 없어질 것이네.']
+      },
+      socialItems: {
+        partner: ['연인과 다툼이 나려 하면 오늘은 잠시 자리를 비켜 주게. 내일의 이야기가 훨씬 부드러울 것이네.', '연인·배우자에게 화가 나면 대답을 미루고 하루 뒤에 전하게. 오늘은 참는 것이 이롭다네.'],
+        family: ['가족의 말에 바로 받아치지 말게. 숨을 세 번 고르고 한 박자 늦추게.', '가까운 사람과 다툼이 나려 하면 한 걸음 물러서게. 오늘의 물러섬이 길을 연다네.'],
+        colleague: ['동료·손님과의 약속은 시간을 넉넉히 잡고 한 번 더 확인하게. 오늘은 이동을 줄이게.', '윗사람의 말도 한 번 더 확인하고 움직이게. 말실수만 막으면 탈 없이 간다네.'],
+        body: ['무거운 것은 나누어 들고, 머리와 목·허리를 따뜻하게 해 주게. 이른 잠이 보약이라네.', '갑자기 무리하면 다치기 쉬운 날이니, 몸을 따뜻하게 풀고 이른 잠을 청하게.'],
+        guide: ['감정이 오르면 답을 미루고 하루 뒤에 전하게. 오늘은 물러서는 사람이 이긴다네.', '서운한 일은 노트에 적어만 두게. 하루 자고 나면 절반은 가벼워진다네.'],
+        secret: ['집 안을 조용히 정돈하고 이른 저녁을 먹게. 부딪힌 기운이 가라앉는다네.', '잠들기 전 오늘 부딪힌 일을 길게 적지 말고 한 줄만 적어 내려놓게. 마음이 가라앉는다네.']
+      },
+      remedyGuide: [
+        '오늘의 색을 몸에 지니고, 큰 일은 내일로 미뤄 두게. 아침에 미지근한 소금물로 세수하면 나쁜 기운이 씻긴다네.',
+        '서운한 일은 그날 안에 말로 풀지 말고 노트에 적어 두게. 하루 자고 나면 절반은 가벼워진다네.'
+      ],
+      remedySecret: [
+        '붉은 실 한 가닥을 손목에 감아 두면 액운이 비켜 간다네.',
+        '문 안쪽에 신발을 가지런히 놓고 자게. 마음이 정돈되고 길이 열린다네.'
+      ]
+    }
+  };
+
+  // 오늘의 개운 기운 — 어느 오행을 행운의 바탕으로 삼을지 (계산 근거에 따라 결정)
+  function dailyLuckElementKey(dayElemKey, myElemKey, elemRel, branchRel) {
+    if (branchRel.key === 'chung') return myElemKey;                         // 부딪힘에는 내 기운을 단단히 붙들고
+    if (elemRel.key === 'saeng') return dayElemKey;                          // 나를 돕는 오늘 기운을 그대로
+    if (elemRel.key === 'bihwa') return myElemKey;                           // 같은 기운으로 힘을 모으고
+    if (elemRel.key === 'seolgi') return ELEM_ORDER[(ELEM_ORDER.indexOf(myElemKey) + 4) % 5]; // 나를 낳아 주는 기운(생아)
+    if (elemRel.key === 'geuk-in') return ELEM_GEN[dayElemKey];              // 오늘 기운이 극을 풀어 주는 통관 기운
+    if (elemRel.key === 'geuk-a') return ELEM_GEN[myElemKey];                // 내가 극하는 흐름을 이어 주는 통관 기운
+    return myElemKey;
+  }
+
+  /* buildDailyFortune(data, baseDate) — ☀️ 오늘의 점사 생성
+     · baseDate 생략 시 지금(Aisa/Seoul) 날짜. 테스트용으로 다른 날짜(Date)를 넘길 수 있습니다.
+     · 같은 사람·같은 날은 늘 같은 결과(날짜+생일 씨앗 난수), 날짜가 바뀌면 일진·상성·문구가 달라집니다. */
+  function buildDailyFortune(d, baseDate) {
+    d = d || {};
+    var day = getDayInfo(baseDate);
+    day.branchName = BRANCHES[day.branchIdx];
+    day.stemName = STEMS[day.stemIdx];
+    var zIdx = ((d.year - 4) % 12 + 12) % 12;
+    var z = ZODIAC[zIdx];
+    var hour = (d.hour !== 'unknown' && HOURS[d.hour]) ? HOURS[d.hour] : null;
+    var name = d.name || '그대';
+
+    // 생년 천간 오행(년간) · 생일 일진(일간 오행)
+    var birthYearInfo = getYearInfo(d.year);
+    var birthYearStemIdx = ((d.year - 4) % 10 + 10) % 10;
+    var birthYearElemKey = ELEMENT_KEYS_BY_INDEX[STEM_ELEMENT_INDEX[birthYearStemIdx]];
+    var birthDayIdx = dayGanjiIndex(d.year, d.month, d.day);
+    var birthDayStemIdx = birthDayIdx % 10;
+    var birthDayBranchIdx = birthDayIdx % 12;
+    var birthDayElemKey = ELEMENT_KEYS_BY_INDEX[STEM_ELEMENT_INDEX[birthDayStemIdx]];
+    var birthDayGanji = STEMS[birthDayStemIdx] + BRANCHES[birthDayBranchIdx];
+
+    // 상성 계산 — 오늘 일진(천간 오행 · 지지) × 내 띠 지지 · 생일 일간 오행 · 생년 천간 오행
+    var elemRel = elemRelationInfo(day.elementKey, birthDayElemKey);
+    var branchRel = branchRelationInfo(day.branchIdx, zIdx);
+    var yearBonus = yearElemBonus(day.elementKey, birthYearElemKey);
+    var score = branchRel.score + ELEM_REL_SCORE[elemRel.key] + yearBonus;
+    var grade = dailyGradeFromScore(score);
+    var catIdx = (branchRel.key === 'chung') ? 4 : ({ saeng: 0, bihwa: 1, seolgi: 2, geuk: 3 })[elemRel.cat];
+    var cat = DAILY_CATS[catIdx];
+    var T = DAILY_TEXT[cat.key];
+
+    // 날짜(일진)까지 씨앗에 넣어 — 날짜가 바뀌면 같은 사람도 문구 선택이 달라진다.
+    var seedStr = [d.name, d.gender, d.calendar, d.year, d.month, d.day, d.hour, day.date, day.idx, 'daily'].join('|');
+    var rng = mulberry32(hashString(seedStr));
+    var pick = makePicker(rng);
+
+    // 행운의 색·방위·숫자 (오늘 계산된 행운의 오행 + 날짜 씨앗 난수로 선택)
+    var luckKey = dailyLuckElementKey(day.elementKey, birthDayElemKey, elemRel, branchRel);
+    var luckElem = ELEM_META[luckKey];
+    var luckColor = { name: luckElem.colorName, hex: luckElem.colorHex };
+    var luckDir = pick(luckElem.dirs);
+    var luckNumber = pick(luckElem.nums);
+
+    var Tday = ELEM_META[day.elementKey], M = ELEM_META[birthDayElemKey];
+    var avoidPhrase = pick(T.avoid);
+
+    // ── [오늘의 총운] ──
+    var overallOpen = '오늘 ' + day.dateLabel + '은 ' + day.dayLabel + ' · ' + day.animal + ', ' + day.elementLabel + ' 기운이 도는 날이네.';
+    var myLine = '그대는 ' + z.name + '띠이고, 태어난 날의 일간은 ' + M.ko + '(' + M.hanja + ') 기운이지.';
+    var relLine = '오늘의 ' + Tday.ko + '(' + Tday.hanja + ') 기운과는 ' + elemRel.label + ' — ' + elemRel.phrase + '. 띠로 보면 오늘 ' + day.branchName + '일과 그대의 ' + z.name + '(' + BRANCHES[zIdx] + ') 띠는 ' + branchRel.label + '이니, ' + branchRel.summary + '이네.';
+    var gradeLine = '오늘의 길흉은 ' + grade.phrase + '일세. ' + grade.tail;
+    var overall = [overallOpen, myLine, relLine, pick(T.flavor), gradeLine].join(' ');
+
+    // ── [오늘의 재물·일운] ──
+    var geukDirLine = '';
+    if (elemRel.key === 'geuk-in') geukDirLine = ' 오늘은 오늘 기운이 그대를 누르는 자리이니, 지키는 쪽에 힘을 쓰면 탈 없이 지나갈 것이네.';
+    else if (elemRel.key === 'geuk-a') geukDirLine = ' 그대 기운이 오늘 기운을 눌러 다스리는 자리이니, 밀어붙이는 힘으로 성취를 얻을 수도 있네.';
+    var wealth = name + ' 그대, ' + pick(T.wealth) + geukDirLine + ' 오늘의 행운의 색은 ' + luckColor.name + ', 숫자는 ' + luckNumber + ', 방위는 ' + luckDir + '이니 곁에 두면 재물의 기운이 한결 잘 흐를 것이네.';
+
+    // ── [오늘의 인연·건강] ──
+    var dailyHealthTip = ELEM_HEALTH[M.name] || '';
+    var hourAdvice = hour ? hour.advice : '태어난 시를 몰라도 괜찮으니, 몸이 보내는 작은 신호만 놓치지 않으면 큰 탈은 없다네.';
+    var health = name + ' 그대, ' + pick(T.social) + ' ' + dailyHealthTip + '. ' + hourAdvice;
+
+    // ── [오늘 꼭 챙길 개운 처방] ──
+    var caution = '오늘 ' + name + ' 그대가 꼭 챙길 개운 처방은 이러하네. 행운의 색은 ' + luckColor.name + ', 행운의 방위는 ' + luckDir + ', 행운의 숫자는 ' + luckNumber + '일세. 오늘의 행운을 돕는 바탕은 ' + luckElem.name + ' 기운이니, 그 빛깔을 몸에 지니고 ' + luckDir + '을 곁에 두면 기운이 잘 통할 것이네. 그리고 오늘 꼭 피할 것은 바로 ‘' + avoidPhrase + '’일세.';
+
+    // ── 상세 풀이(카드 터치 시 펼침) ──
+    var overallDetailLead = '오늘의 점사는 오늘(Asia/Seoul) ' + day.dateLabel + '의 60갑자 일진 ' + day.ganji + '(' + day.hanja + ')일과 그대의 띠·생년/생일 오행을 맞춰 계산했네. 그 근거를 하나씩 풀어 보겠네.';
+    if (d.calendar === '음력') overallDetailLead += ' 음력으로 적어 주신 생일은 적어 주신 날짜 그대로 계산했으니, 하루 이틀 차이는 너그러이 보아 주게.';
+    var details = {
+      overall: {
+        cat: 'overall', mark: '算', heading: '오늘 일진과 내 사주 풀이',
+        keys: ['천간', '지지', '내 띠', '내 일간'],
+        seasons: [
+          '오늘 천간은 ' + STEMS[day.stemIdx] + '(' + STEMS_HAN[day.stemIdx] + ') — ' + Tday.name + ' 기운(' + Tday.ko + ')' + '이라, ' + Tday.flavor + '.',
+          '오늘 지지는 ' + day.branchName + '(' + BRANCHES_HAN[day.branchIdx] + ') — ' + ZODIAC[day.branchIdx].name + '의 날이지. ' + day.ganji + '일은 천간과 지지가 짝을 이룬 60갑자 가운데 ' + (day.idx + 1) + '번째 날이라네.',
+          '그대의 띠 ' + z.name + '(' + BRANCHES[zIdx] + ')와 오늘 일지 ' + day.branchName + '(' + BRANCHES_HAN[day.branchIdx] + ')는 ' + branchRel.label + ' — ' + branchRel.summary + '.',
+          '태어난 날의 일간(' + birthDayGanji + '일)은 ' + M.name + ' 기운 — 오늘의 ' + Tday.name + ' 기운과 ' + elemRel.label + '이라, ' + elemRel.desc + ' (생년 천간 ' + birthYearInfo.ganji + '의 ' + ELEM_META[birthYearElemKey].name + ' 기운 보정 ' + (yearBonus > 0 ? '+' : '') + yearBonus + ')'
+        ],
+        guideHeading: '이렇게 해 보게', guide: pick(T.totalGuide), secret: pick(T.totalSecret), hotIdx: -1
+      },
+      wealth: {
+        cat: 'wealth', mark: '財', heading: '오늘 재물·일 세부 흐름',
+        keys: ['들어오는 돈', '나가는 돈', '일·거래', '집중'],
+        seasons: [pick(T.wealthItems.moneyIn), pick(T.wealthItems.moneyOut), pick(T.wealthItems.deal), pick(T.wealthItems.focus)],
+        guideHeading: '오늘의 재물 조언', guide: pick(T.wealthItems.guide), secret: pick(T.wealthItems.secret), hotIdx: -1
+      },
+      health: {
+        cat: 'health', mark: '緣', heading: '오늘 인연·건강 세부 흐름',
+        keys: ['연인·배우자', '가족·친구', '동료·손님', '몸의 신호'],
+        seasons: [pick(T.socialItems.partner), pick(T.socialItems.family), pick(T.socialItems.colleague), pick(T.socialItems.body)],
+        guideHeading: '오늘의 인연 조언', guide: pick(T.socialItems.guide), secret: pick(T.socialItems.secret), hotIdx: -1
+      },
+      caution: {
+        cat: 'caution', mark: '運', heading: '오늘의 개운 처방',
+        keys: ['행운의 색', '행운의 방위', '행운의 숫자', '피할 행동'],
+        seasons: [
+          '오늘의 행운의 색은 ' + luckColor.name + '일세. ' + luckElem.name + ' 기운의 빛깔이라, 옷이나 소지품, 손수건 한 가지에라도 닿게 해 보게.',
+          '오늘의 행운의 방위는 ' + luckDir + '일세. 앉는 자리나 나가는 길을 그쪽으로 살짝 틀어 보게.',
+          '오늘의 행운의 숫자는 ' + luckNumber + '일세. 무언가를 고르거나 세는 자리에 한 번 떠올려 보게.',
+          '오늘 꼭 피할 행동은 ‘' + avoidPhrase + '’일세. ' + (branchRel.key === 'chung' ? '부딪히는 날일수록 한 걸음 물러서는 것이 이기는 길이라네.' : '서두르지 않으면 탈 없이 지나갈 것이네.')
+        ],
+        guideHeading: '오늘의 개운 행동', guide: pick(T.remedyGuide), secret: pick(T.remedySecret), hotIdx: -1
+      }
+    };
+
+    // 별점(화면에는 길흉 배지로 보이고, 값은 참고용)
+    var overallStars = Math.max(1, Math.min(5, 3 + Math.round(score / 2)));
+    var wealthStars = Math.max(1, Math.min(5, 3 + Math.floor(rng() * 3) - (elemRel.key === 'geuk-in' ? 1 : 0)));
+    var healthStars = Math.max(1, Math.min(5, 3 + Math.floor(rng() * 3) - (cat.key === 'chung' ? 1 : 0)));
+
+    return {
+      mode: 'daily',
+      day: day,
+      zodiac: z,
+      hour: hour,
+      data: d,
+      name: name,
+      birth: {
+        branchIdx: zIdx, branchName: BRANCHES[zIdx],
+        yearGanji: birthYearInfo.ganji, yearElemKey: birthYearElemKey, yearElemKo: ELEM_META[birthYearElemKey].ko,
+        dayIdx: birthDayIdx, dayGanji: birthDayGanji, dayElemKey: birthDayElemKey,
+        dayElemKo: M.ko, dayElemHanja: M.hanja
+      },
+      rel: { branch: branchRel, elem: elemRel, category: cat.key, catIdx: catIdx, score: score, yearBonus: yearBonus },
+      grade: grade,
+      cat: cat,
+      overall: overall,
+      wealth: wealth,
+      health: health,
+      caution: caution,
+      overallStars: overallStars,
+      wealthStars: wealthStars,
+      healthStars: healthStars,
+      luckColor: luckColor,
+      luckNumber: luckNumber,
+      luckDir: luckDir,
+      luckElemKey: luckKey,
+      avoid: avoidPhrase,
+      keyword: cat.ko + ' · ' + branchRel.label,
+      overallIdx: catIdx,
+      summary: cat.short,
+      quote: pick(T.quote),
+      details: details,
+      samjae: null
+    };
+  }
+
+  /* =====================================================
      generateFortuneReading(input) — 신년 운세 생성 함수 (샘플 조합)
      -----------------------------------------------------
      input: [이름, 성별, 생년월일, 태어난 시]
@@ -4433,14 +5108,17 @@ body[data-scene="4"] #embers{ opacity:.4; }
      ===================================================== */
   function generateFortuneReading(input) {
     var data = normalizeFortuneInput(input);
+    // ☀️ 오늘의 점사 모드 — 오늘(Asia/Seoul) 일진·상성 계산 풀이
+    if (data && data.mode === 'daily') return buildDailyFortune(data);
     return buildFortune(data);
   }
 
   // Gemini(키 또는 중계 서버)가 준비돼 있으면 맞춤 운세를 가져오고, 실패하면 샘플을 돌려줍니다.
+  // (☀️ 오늘의 점사는 날짜별 일진·상성 계산이 근거이므로 샘플 그대로 — Gemini 는 問 티키타카 대화에서만 씁니다)
   function generateFortuneReadingAsync(input) {
     var data = normalizeFortuneInput(input);
-    var sample = buildFortune(data);
-    if (!isGeminiReady()) return Promise.resolve(sample);
+    var sample = generateFortuneReading(data);
+    if (sample.mode === 'daily' || !isGeminiReady()) return Promise.resolve(sample);
     return fetchGeminiFortune(input).then(function (gemini) {
       if (!gemini) return sample;
       var enhanced = buildFortune(data, gemini);
@@ -4470,7 +5148,8 @@ body[data-scene="4"] #embers{ opacity:.4; }
       gender: gender,
       calendar: '양력',
       year: y, month: m, day: d,
-      hour: (timeKey && HOURS[timeKey]) ? timeKey : 'unknown'
+      hour: (timeKey && HOURS[timeKey]) ? timeKey : 'unknown',
+      mode: 'year'
     };
   }
 
@@ -4585,6 +5264,39 @@ body[data-scene="4"] #embers{ opacity:.4; }
     var z = f.zodiac || {};
     var s = f.samjae || {};
     var hourText = f.hour ? (f.hour.label + ' (' + f.hour.range + ')') : '태어난 시 모름';
+
+    // ☀️ 오늘의 점사 모드 — 오늘 일진·상성·점사 내용을 티키타카 컨텍스트로 전달
+    if (f.mode === 'daily') {
+      var day = f.day || {};
+      var rel = f.rel || {};
+      var br = rel.branch || {};
+      var er = rel.elem || {};
+      var b = f.birth || {};
+      return [
+        '[손님의 사주 정보]',
+        '- 이름: ' + (f.name || d.name || ''),
+        '- 성별: ' + (d.gender || ''),
+        '- 생년월일: ' + (d.calendar || '양력') + ' ' + d.year + '년 ' + d.month + '월 ' + d.day + '일 · ' + (z.name || '') + '띠',
+        '- 태어난 시: ' + hourText,
+        '- 생년 천간 오행: ' + (b.yearGanji || '') + ' · ' + (b.yearElemKo || '') + ' 기운',
+        '- 생일 일간 오행: ' + (b.dayGanji || '') + '일 · ' + (b.dayElemKo || '') + ' 기운',
+        '- [오늘 모드] 오늘의 점사 — 신년 운세가 아니라 오늘(Asia/Seoul) 일진·상성으로 본 날짜별 풀이',
+        '- [오늘 날짜] ' + (day.dateLabel || '') + ' · ' + (day.dayLabel || '') + ' · ' + (day.animal || '') + ' · ' + (day.elementLabel || '') + ' 기운',
+        '- [오늘 일진] 60갑자 ' + (day.ganji || '') + '(' + (day.hanja || '') + ')일',
+        '- [오늘 띠 상성] ' + (br.label || '') + ' — ' + (br.summary || ''),
+        '- [오늘 오행 상성] ' + (er.label || '') + ' — ' + (er.desc || ''),
+        '- [오늘의 길흉] ' + (f.grade ? f.grade.ko + '(' + f.grade.hanja + ')' : ''),
+        '- 오늘의 열쇠말: ' + (f.keyword || ''),
+        '- [오늘의 총운] ' + (f.overall || ''),
+        '- [오늘의 재물·일운] ' + (f.wealth || ''),
+        '- [오늘의 인연·건강] ' + (f.health || ''),
+        '- [오늘 꼭 챙길 개운 처방] ' + (f.caution || ''),
+        '- [오늘의 행운] 색 ' + ((f.luckColor && f.luckColor.name) || '') + ' · 숫자 ' + f.luckNumber + ' · 방위 ' + (f.luckDir || ''),
+        '- [오늘 꼭 피할 행동] ' + (f.avoid || ''),
+        '- [동자의 한마디] ' + (f.quote || '')
+      ].join('\n');
+    }
+
     var samjaeText;
     if (s.affected) {
       samjaeText = s.stage + ' (' + y.year + ' ' + y.ganji + '년 기준, ' + (s.birthGroup ? s.birthGroup.label : z.name + '띠') + ' · 다음 삼재 ' + (s.next ? s.next.year + '년 ' + s.next.stage : '없음') + ')';
@@ -4842,9 +5554,50 @@ body[data-scene="4"] #embers{ opacity:.4; }
     return out || String(s || '').trim();
   }
 
+  // ☀️ 오늘의 점사 모드 기본 동자 답변 (API 키 없을 때 — 오늘 일진·상성·점사 내용 키워드별)
+  function buildDailyFallbackAnswer(q, f) {
+    var hasAny = function (words) {
+      for (var i = 0; i < words.length; i++) if (q.indexOf(words[i]) !== -1) return true;
+      return false;
+    };
+    var name = (f && f.name) || '그대';
+    var day = (f && f.day) || {};
+    var rel = (f && f.rel) || {};
+    var br = rel.branch || {};
+    var er = rel.elem || {};
+    var grade = (f && f.grade) || {};
+    var luck = '행운의 색 ' + ((f && f.luckColor && f.luckColor.name) || '') + ', 방위 ' + ((f && f.luckDir) || '') + ', 숫자 ' + ((f && f.luckNumber) || '') + '이라네.';
+    if (hasAny(['조심', '피할', '위험', '주의', '삼가', '나쁜'])) {
+      return '허허, 오늘 조심할 것을 묻는구먼. 오늘은 ‘' + (f.avoid || '서두른 결정') + '’을 삼가는 것이 상책이라네. ' + (f.caution ? firstNSentences(f.caution, 2) : '') + ' ' + luck;
+    }
+    if (hasAny(['처방', '개운', '행운', '색', '방위', '숫자', '방향'])) {
+      return '허허, 오늘의 개운 처방이 궁금하구먼. ' + luck + ' 오늘의 행운을 돕는 바탕은 ' + (f && f.luckElemKey && ELEM_META[f.luckElemKey] ? ELEM_META[f.luckElemKey].name + ' 기운' : '그대의 기운') + '이니, 화면의 처방을 곁에 두고 보게. 그리고 오늘 꼭 피할 것은 ‘' + (f.avoid || '') + '’일세.';
+    }
+    if (hasAny(['재물', '돈', '수입', '월급', '저축', '투자', '주식', '부동산', '횡재', '보너스', '지출', '소비', '경제', '쇼핑', '물건'])) {
+      return '허허, 오늘 돈 이야기가 궁금하구먼. ' + (f.wealth ? firstNSentences(f.wealth, 2) : '오늘 재물운은 지키는 쪽에 힘을 쓰는 결이라네.') + ' ' + luck;
+    }
+    if (hasAny(['연애', '인연', '결혼', '사랑', '애인', '배우자', '남친', '여친', '남자친구', '여자친구', '썸', '짝', '고백', '이별', '만남', '친구', '가족'])) {
+      return '허허, 오늘 인연운이 궁금하구먼. ' + (f.health ? firstNSentences(f.health, 2) : '오늘 인연은 말 한마디를 부드럽게 건네는 것이 열쇠라네.') + ' 다툼이 날 때는 한 걸음 물러서는 것이 복을 지키는 길이라네.';
+    }
+    if (hasAny(['건강', '몸', '병원', '아프', '수술', '운동', '잠', '불면', '다이어트', '체력', '피로', '컨디션'])) {
+      return '허허, 오늘 몸의 기운이 궁금하구먼. ' + (f.health ? firstNSentences(f.health, 2) : '오늘은 몸을 따뜻하게 하고 이른 잠을 청하는 것이 보약이라네.') + ' 몸이 보내는 작은 신호를 놓치지 말 것이네.';
+    }
+    if (hasAny(['일운', '업무', '회사', '이직', '사업', '직업', '거래', '계약', '출근', '미팅', '회의', '프로젝트', '면접', '하는 일', '일이 잘', '일 잘'])) {
+      return '허허, 오늘 일운이 궁금하구먼. ' + (f.wealth ? firstNSentences(f.wealth, 2) : '') + ' 오늘은 ‘' + (f.avoid || '서두른 결정') + '’만 피하면 일이 매끄럽게 풀릴 것이네.';
+    }
+    if (hasAny(['일진', '상성', '띠', '오행', '일간', '천간', '지지', '왜', '이유', '근거', '어떻게 나왔', '어떤 날'])) {
+      return '허허, 오늘의 계산 근거가 궁금하구먼. 오늘은 ' + (day.dateLabel || '') + ' ' + (day.dayLabel || '') + ' · ' + (day.elementLabel || '') + ' 기운이 도는 날이네. 그대의 ' + ((f.zodiac && f.zodiac.name) || '') + '띠와는 ' + (br.label || '') + ' — ' + (br.summary || '') + '. 생일 일간 ' + ((f.birth && f.birth.dayElemKo) || '의') + ' 기운과 오늘 기운은 ' + (er.label || '') + ' — ' + (er.desc || '') + '. 오늘의 길흉은 ' + (grade.phrase || '') + '일세.';
+    }
+    if (hasAny(['오늘', '총운', '운세', '어때', '어떤', '흐름', '기운', '점사', '사주'])) {
+      return '허허, 오늘의 총운을 다시 짚어 보겠네. ' + (f.overall ? firstNSentences(f.overall, 3) : '') + ' 오늘의 열쇠말은 ‘' + (f.keyword || '') + '’이니 그 결을 마음에 새겨 두게. ' + (f.quote || '');
+    }
+    return '허허, ' + name + ' 그대, 그 질문도 방울에 담아 보겠네. 오늘의 열쇠말은 ‘' + (f.keyword || '') + '’이고, 길흉은 ' + (grade.phrase || '') + '일세. ' + (f.overall ? firstSentOf(f.overall) : '') + ' 오늘 꼭 피할 것은 ‘' + (f.avoid || '') + '’이니 그 한 가지만 조심하게. 궁금한 게 더 있으면 오늘 돈·일, 인연·건강, 개운 처방 중에서 물어보게.';
+  }
+
   // API 키 없이도 대화를 테스트할 수 있는 기본 동자 답변 (질문 키워드별 하게체/하오체)
   function buildFallbackAnswer(question, f) {
     var q = String(question || '');
+    if (f && f.mode === 'daily') return buildDailyFallbackAnswer(q, f);
     var hasAny = function (words) {
       for (var i = 0; i < words.length; i++) if (q.indexOf(words[i]) !== -1) return true;
       return false;
@@ -4893,8 +5646,11 @@ body[data-scene="4"] #embers{ opacity:.4; }
   }
 
   function buildDongjaSystemPrompt(f) {
+    var introLine = (f && f.mode === 'daily')
+      ? '너는 한국 전통 점집 "운명당"의 댕기 동자(童)다. 방금 이 손님에게 오늘의 점사(오늘 날짜의 일진·상성으로 본 하루 풀이)를 풀어 주었다. 그러니 질문에도 하루·오늘의 결로 답하고, 신년 운세처럼 한 해 이야기로 넘어가지 않는다.'
+      : '너는 한국 전통 점집 "운명당"의 댕기 동자(童)다. 방금 이 손님에게 신년 사주를 풀어 주었다.';
     return [
-      '너는 한국 전통 점집 "운명당"의 댕기 동자(童)다. 방금 이 손님에게 신년 사주를 풀어 주었다.',
+      introLine,
       '말투는 반드시 하게체/하오체(~하시게, ~할 것이네, ~하시게나, ~하구먼, ~이라네, ~하게나)만 쓰고, 손님을 "그대"라 부른다.',
       '답변은 3~5문장으로, 다정하고 위트 있게, 아래 사주 풀이와 어긋나지 않게 말한다.',
       '돈을 크게 쓰거나 옮기는 일, 건강·법률처럼 중요한 결정은 단정하지 말고 "동자의 말이니 한 번 더 생각해 보게"처럼 부드럽게 덧붙인다.',
@@ -4986,7 +5742,9 @@ body[data-scene="4"] #embers{ opacity:.4; }
     updateGeminiUI();
     setChatBusyUI(false);
     var f = lastFortune;
-    var intro = '허허, ' + (f && f.name ? f.name + ' 그대' : '그대') + ', 궁금한 게 더 있느냐? 방금 본 사주를 이 동자가 다 기억하고 있으니 편히 물어보게. 이직·재물·연애·건강, 조심할 달까지 알려 주겠네.';
+    var intro = (f && f.mode === 'daily')
+      ? '허허, ' + (f.name ? f.name + ' 그대' : '그대') + ', 궁금한 게 더 있느냐? 방금 본 오늘의 점사를 이 동자가 다 기억하고 있으니 편히 물어보게. 오늘의 일진·상성, 재물·일, 인연·건강, 개운 처방까지 알려 주겠네.'
+      : '허허, ' + (f && f.name ? f.name + ' 그대' : '그대') + ', 궁금한 게 더 있느냐? 방금 본 사주를 이 동자가 다 기억하고 있으니 편히 물어보게. 이직·재물·연애·건강, 조심할 달까지 알려 주겠네.';
     addChatBubble('dongja', intro, 'chat-intro');
   }
 
@@ -5023,18 +5781,83 @@ body[data-scene="4"] #embers{ opacity:.4; }
   var fortuneToken = 0;
   var fortuneTimer = null;
 
-  var lastFortune = null;
+  /* ── Scene 4 섹션 제목·인장 — 모드별 문구 ── */
+  var SECTION_META = {
+    year: [
+      { seal: '總', title: '올해의 총운', cautionStyle: false },
+      { seal: '財', title: '재물과 직업운', cautionStyle: false },
+      { seal: '健', title: '건강과 대인관계', cautionStyle: false },
+      { seal: '慎', title: '올해 꼭 조심해야 할 점', cautionStyle: true }
+    ],
+    daily: [
+      { seal: '總', title: '오늘의 총운', cautionStyle: false },
+      { seal: '財', title: '오늘의 재물·일운', cautionStyle: false },
+      { seal: '緣', title: '오늘의 인연·건강', cautionStyle: false },
+      { seal: '運', title: '오늘 꼭 챙길 개운 처방', cautionStyle: true }
+    ]
+  };
+  /* ── 問 빠른 질문 칩 — 모드별 ── */
+  var CHAT_CHIPS = {
+    year: [
+      { q: '이직이나 사업은 어떨까?', label: '이직이나 사업은 어떨까?' },
+      { q: '올해 연애·인연운은?', label: '올해 연애·인연운은?' },
+      { q: '조심할 달이 언제인가?', label: '조심할 달이 언제인가?' }
+    ],
+    daily: [
+      { q: '오늘 돈·재물운은 어때?', label: '오늘 돈·재물운은 어때?' },
+      { q: '오늘 연애·인연운은?', label: '오늘 연애·인연운은?' },
+      { q: '오늘 조심할 건 뭔가?', label: '오늘 조심할 건 뭔가?' }
+    ]
+  };
+  function updateChatChips(isDaily) {
+    if (!chatChips) return;
+    var items = isDaily ? CHAT_CHIPS.daily : CHAT_CHIPS.year;
+    var chips = chatChips.querySelectorAll('.chat-chip');
+    for (var i = 0; i < chips.length && i < items.length; i++) {
+      chips[i].setAttribute('data-q', items[i].q);
+      chips[i].textContent = items[i].label;
+    }
+  }
 
   function renderFortune(f) {
     lastFortune = f;
-    $('#resYear').textContent = yearHanja(f.year.year) + ' ' + f.year.hanja + ' · 新年運勢';
-    $('#resToday').textContent = todayBasisText();
+    var isDaily = (f.mode === 'daily');
+    if (scenes[4]) scenes[4].classList.toggle('mode-daily', isDaily);
+    if (resultView) resultView.classList.toggle('mode-daily', isDaily);
+
+    // 두루마리 머리말 — 모드별 날짜·제목·기준 문구
+    $('#resYear').textContent = isDaily
+      ? (f.day.dateLabel + ' · ' + f.day.dayLabel)
+      : (yearHanja(f.year.year) + ' ' + f.year.hanja + ' · 新年運勢');
+    $('#resToday').textContent = isDaily ? dailyBasisText(f.day) : todayBasisText();
+    var modeTitleEl = $('#resModeTitle');
+    if (modeTitleEl) modeTitleEl.textContent = isDaily ? '오늘의 점사' : '신년 사주';
     $('#resName').textContent = f.name;
     $('#resGender').textContent = f.data.gender + '성';
     $('#resBirth').textContent = f.data.calendar + ' ' + f.data.year + '년 ' + f.data.month + '월 ' + f.data.day + '일 · ' + f.zodiac.name + '띠';
     $('#resTime').textContent = f.hour ? (f.hour.label + ' · ' + f.hour.range) : '태어난 시 모름';
+    var kwLabel = $('#resKeywordLabel');
+    if (kwLabel) kwLabel.textContent = isDaily ? '오늘의 열쇠말' : '올해의 열쇠말';
     $('#resKeyword').textContent = f.keyword;
     if (geminiFortuneBadge) geminiFortuneBadge.hidden = !f.geminiEnhanced;
+
+    // 섹션 제목·인장 — 신년(올해…) ↔ 오늘의 점사(오늘…, 개운 처방)
+    var sec = SECTION_META[isDaily ? 'daily' : 'year'];
+    [['Overall', 0], ['Wealth', 1], ['Health', 2], ['Caution', 3]].forEach(function (pair) {
+      var sealEl = $('#seal' + pair[0]), titleEl = $('#title' + pair[0]);
+      if (sealEl) {
+        sealEl.textContent = sec[pair[1]].seal;
+        if (pair[0] === 'Caution') sealEl.classList.toggle('caution', sec[pair[1]].cautionStyle);
+      }
+      if (titleEl) titleEl.textContent = sec[pair[1]].title;
+    });
+    var secLabels = isDaily
+      ? ['오늘의 총운 상세 보기', '오늘의 재물·일운 상세 보기', '오늘의 인연·건강 상세 보기', '오늘의 개운 처방 상세 보기']
+      : ['총운 상세 보기', '재물운 상세 보기', '건강운 상세 보기', '조심할 점 상세 보기'];
+    ['sectionOverall', 'sectionWealth', 'sectionHealth', 'sectionCaution'].forEach(function (id, i) {
+      var el = $('#' + id);
+      if (el) el.setAttribute('aria-label', secLabels[i]);
+    });
 
     var so = $('#starsOverall');
     so.innerHTML = starsHTML(f.overallStars);
@@ -5045,6 +5868,16 @@ body[data-scene="4"] #embers{ opacity:.4; }
     var sh = $('#starsHealth');
     sh.innerHTML = starsHTML(f.healthStars);
     sh.setAttribute('aria-label', starsLabel(f.healthStars));
+    // 오늘의 점사는 별점 대신 길흉 배지(大吉·吉·平·慎·戒)
+    so.hidden = isDaily; sw.hidden = isDaily; sh.hidden = isDaily;
+    var gradeEl = $('#gradeOverall');
+    if (gradeEl) {
+      gradeEl.hidden = !isDaily;
+      if (isDaily && f.grade) {
+        gradeEl.textContent = f.grade.ko + ' ' + f.grade.hanja;
+        gradeEl.className = 'daily-grade ' + f.grade.cls;
+      }
+    }
 
     $('#fortuneOverall').textContent = f.overall;
     $('#fortuneWealth').textContent = f.wealth;
@@ -5062,7 +5895,12 @@ body[data-scene="4"] #embers{ opacity:.4; }
       var body = $('#detail' + key.charAt(0).toUpperCase() + key.slice(1) + 'Body');
       if (body && f.details && f.details[key]) body.innerHTML = renderDetailHTML(f.details[key]);
     });
-    renderSamjae(f);
+    // 삼재(三災)는 신년 운세 전용 — 오늘의 점사에서는 숨김
+    var samjaeBoxEl = $('#samjaeBox');
+    if (samjaeBoxEl) samjaeBoxEl.hidden = isDaily;
+    if (!isDaily) renderSamjae(f);
+    // 問 빠른 질문 칩도 모드에 맞게
+    updateChatChips(isDaily);
   }
 
   /* ---------- 삼재 안내 렌더 (댕기 동자 말투) ---------- */
@@ -5157,6 +5995,22 @@ body[data-scene="4"] #embers{ opacity:.4; }
     return (m ? m[0] : String(s)).trim();
   }
   function buildShareText(f) {
+    if (f.mode === 'daily') {
+      return [
+        '🕯️ 운명당 · ' + f.day.dateLabel + ' ' + f.day.dayLabel + ' 오늘의 점사',
+        f.name + ' (' + f.data.gender + '성 · ' + f.zodiac.name + '띠)',
+        '오늘의 열쇠말: ' + f.keyword + ' · ' + (f.grade ? f.grade.ko + '(' + f.grade.hanja + ')' : ''),
+        '',
+        '[오늘의 총운] ' + firstSentence(f.overall),
+        '[오늘의 재물·일운] ' + firstSentence(f.wealth),
+        '[오늘의 인연·건강] ' + firstSentence(f.health),
+        '[오늘 꼭 챙길 개운 처방] ' + firstSentence(f.caution),
+        '[행운] 색 ' + f.luckColor.name + ' · 숫자 ' + f.luckNumber + ' · 방위 ' + f.luckDir,
+        '[피할 행동] ' + f.avoid,
+        '',
+        '동자의 한마디: ' + f.quote
+      ].join('\n');
+    }
     var samjaeLine = f.samjae.affected
       ? f.samjae.stage + ' (' + f.year.year + ' ' + f.year.ganji + '년 기준)'
       : '해당 없음 (' + f.year.year + ' ' + f.year.ganji + '년 기준)';
@@ -5201,7 +6055,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   function shareFortune() {
     if (!lastFortune) return;
     var text = buildShareText(lastFortune);
-    var title = '운명당 · 댕기 동자의 신년 사주';
+    var title = '운명당 · 댕기 동자의 ' + (lastFortune.mode === 'daily' ? '오늘의 점사' : '신년 사주');
     if (navigator.share) {
       try {
         navigator.share({ title: title, text: text }).then(function () {
@@ -5236,7 +6090,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
     todayInfo: function () { return getDayInfo(); }, todayBasisText: todayBasisText,
     branchOfYear: branchOfYear, generateFortuneReading: generateFortuneReading, normalizeFortuneInput: normalizeFortuneInput,
     ASSETS: ASSETS, assetState: assetState, buildShareText: function () { return lastFortune ? buildShareText(lastFortune) : ''; },
-    audioEls: { bgm: bgmAudio, door: sfxAudio.doorOpenSound, bell: sfxAudio.bellSound, footsteps: sfxAudio.footsteps, narration: narrationEls, summary: summaryEls },
+    audioEls: { bgm: bgmAudio, door: sfxAudio.doorOpenSound, bell: sfxAudio.bellSound, footsteps: sfxAudio.footsteps, narration: narrationEls, summary: summaryEls, daily: dailyEls },
     audioState: function () {
       return {
         unlocked: audioUnlocked, muted: bgmUserMuted, bgmPlaying: bgmPlaying,
@@ -5275,7 +6129,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
       };
     },
     summaryState: function () {
-      var a = summaryEls[summaryIdx] || null;
+      var a = summaryList()[summaryIdx] || null;
       return {
         playing: summaryPlaying, idx: summaryIdx,
         pausedByUser: summaryPausedByUser,
@@ -5324,7 +6178,22 @@ body[data-scene="4"] #embers{ opacity:.4; }
     sendChat: sendChatQuestion,
     resetTiktaka: resetTiktaka,
     playNarration: playNarration, stopAllNarration: stopAllNarration, playSoundAsset: playSoundAsset,
-    playBellNow: playBellNow, playSummary: playSummary, stopSummary: stopSummary
+    playBellNow: playBellNow, playSummary: playSummary, stopSummary: stopSummary,
+    // 오늘의 점사 검증용 읽기 전용 도우미
+    buildDailyFortune: buildDailyFortune,
+    dailyBasisText: dailyBasisText,
+    getReadingMode: function () { return readingMode; },
+    setReadingMode: setReadingMode,
+    dailyFortuneFor: function (input, dateStr) {
+      var data = normalizeFortuneInput(input);
+      var p = String(dateStr).split('-');
+      var dt = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 3, 0, 0));
+      return buildDailyFortune(data, dt);
+    },
+    dailyRelation: function (input, dateStr) {
+      var f = window.__jeomjipDebug.dailyFortuneFor(input, dateStr);
+      return { date: f.day.date, ganji: f.day.ganji, dayName: f.day.dayName, elementKo: f.day.elementKo, branchRel: f.rel.branch, elemRel: f.rel.elem, category: f.rel.category, catIdx: f.rel.catIdx, score: f.rel.score, grade: f.grade, keyword: f.keyword };
+    }
   };
 
   function cancelFortune() {
@@ -5345,6 +6214,11 @@ body[data-scene="4"] #embers{ opacity:.4; }
   var LOADING_SUB_1 = '동자가 신명께 새해의 기운을 여쭈어 보는 중이네';
   var LOADING_LABEL_2 = '사주의 기운을 살피는 중';
   var LOADING_SUB_2 = '동자가 조용히 새해의 기운을 헤아리는 중이네';
+  var DAILY_LOADING_LABEL_1 = '방울을 흔들며 오늘의 점사를 보는 중';
+  var DAILY_LOADING_SUB_1 = '동자가 오늘의 일진과 그대의 띠를 맞춰 보는 중이네';
+  var DAILY_LOADING_LABEL_2 = '오늘의 기운을 헤아리는 중';
+  var DAILY_LOADING_SUB_2 = '동자가 오늘 꼭 챙길 개운 처방을 적는 중이네';
+  function isLoadingDaily() { return !!(lastData && lastData.mode === 'daily'); }
   var FORTUNE_REVEAL_SUMMARY_DELAY_MS = 400;  // 두루마리 등장 → 동자 풀이 시작 간격 (0.3~0.5초)
   var BELL_SKIP_GUARD_MS = 2600;              // 음소거·방울 스킵 시 안전 전환 대기 (2.5~3초)
 
@@ -5369,8 +6243,9 @@ body[data-scene="4"] #embers{ opacity:.4; }
       if (sub) sub.classList.add('is-switching');
       loadingTextTimers.push(setTimeout(function () {
         if (loadingView.hidden) return;
-        if (label) { label.textContent = LOADING_LABEL_2; label.classList.remove('is-switching'); }
-        if (sub) { sub.textContent = LOADING_SUB_2; sub.classList.remove('is-switching'); }
+        var daily = isLoadingDaily();
+        if (label) { label.textContent = daily ? DAILY_LOADING_LABEL_2 : LOADING_LABEL_2; label.classList.remove('is-switching'); }
+        if (sub) { sub.textContent = daily ? DAILY_LOADING_SUB_2 : LOADING_SUB_2; sub.classList.remove('is-switching'); }
       }, 340));
     }, delayMs));
   }
@@ -5443,11 +6318,13 @@ body[data-scene="4"] #embers{ opacity:.4; }
     scenes[4].scrollTop = 0;
     resultArea.scrollTop = 0;
     var sc = $('#scrollUnroll .scroll-clip'); if (sc) sc.scrollTop = 0;
-    setLoadingCopy(LOADING_LABEL_1, LOADING_SUB_1);
+    if (fdata.mode === 'daily') setLoadingCopy(DAILY_LOADING_LABEL_1, DAILY_LOADING_SUB_1);
+    else setLoadingCopy(LOADING_LABEL_1, LOADING_SUB_1);
 
     // API 키(localStorage) 또는 중계 서버가 연결돼 있으면 샘플 점사를 먼저 띄워 두고,
     // Gemini 맞춤 운세가 도착하는 대로 매끄럽게 덮어씁니다. (실패·미연결 시 샘플 그대로)
-    if (isGeminiReady()) {
+    // ☀️ 오늘의 점사는 날짜별 일진·상성 계산이 근거이므로 Gemini 맞춤 운세 없이 그대로 둡니다.
+    if (isGeminiReady() && fdata.mode !== 'daily') {
       fetchGeminiFortune(lastData).then(function (gemini) {
         if (!gemini || token !== fortuneToken || currentScene !== 4) return;
         var enhanced = buildFortune(fdata, gemini);
@@ -5498,6 +6375,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
     updateSelectStates();
     updateBrushFollow();
     updateTodayDisplay();       // 오늘의 날짜·요일·일진·오행 인사 (Asia/Seoul)
+    setReadingMode(readingMode); // 점사 모드 선택 UI(기본 🎍 신년 운세) 동기화
     scheduleTodayRefresh();
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) return;
