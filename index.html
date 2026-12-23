@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0605">
+<!-- Google Analytics 4 (GA4) — 방문자·유입경로·점사 모드/결과 조회 집계.
+     사주 입력값(이름·생년월일시·성별)은 절대 전송하지 않습니다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LKCRQBPJD7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-LKCRQBPJD7');
+</script>
 <meta name="description" content="한국 전통 점집을 모티브로 한 몰입형 인터랙티브 웹 프로토타입 v2 — 운명당, 댕기 동자의 신년 사주">
 <title>운명당 · 댕기 동자의 신년 사주</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2336,6 +2345,19 @@ body[data-scene="4"] #embers{ opacity:.4; }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
+  /* =====================================================
+     GA4 이벤트 도우미 (Google Analytics 4)
+     -----------------------------------------------------
+     · 방문자·유입경로는 <head> 의 gtag('config') 가 보내는 page_view 로 기본 집계됩니다.
+     · 아래 이벤트에는 화면 흐름 정보(모드 이름)만 담습니다.
+       사주 입력값(이름·생년월일시·성별)은 절대 보내지 않습니다.
+     ===================================================== */
+  function gaTrack(eventName, params) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', eventName, params || {});
+    } catch (e) {}
+  }
+
   // 받침 유무에 따라 알맞은 조사를 붙여 돌려줍니다. (예: josa('사과','를','를'))
   function josa(word, withBatchim, withoutBatchim) {
     if (!word) return word;
@@ -3176,6 +3198,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   knockBtn.addEventListener('click', function () {
     if (gateBusy) return;
     gateBusy = true;
+    gaTrack('enter_temple');   // GA4: 대문 두드려 입장한 횟수
     knockBtn.disabled = true;
     knockLabel.textContent = '문이 열리고 있어요…';
     gateFrame.classList.add('knocking');
@@ -3715,7 +3738,12 @@ body[data-scene="4"] #embers{ opacity:.4; }
   }
   $$('#modeSelect .mode-btn').forEach(function (b) {
     b.addEventListener('click', function () {
-      setReadingMode(b.getAttribute('data-mode'));
+      var prevMode = readingMode;
+      var nextMode = setReadingMode(b.getAttribute('data-mode'));
+      // GA4: 점사 모드 버튼 클릭 (실제로 선택이 바뀐 때만 — fortune_mode_daily / fortune_mode_newyear)
+      if (nextMode !== prevMode) {
+        gaTrack(nextMode === 'daily' ? 'fortune_mode_daily' : 'fortune_mode_newyear', { fortune_mode: nextMode });
+      }
     });
   });
 
@@ -6259,6 +6287,8 @@ body[data-scene="4"] #embers{ opacity:.4; }
       void scrollUnroll.offsetHeight; // 펼침 전환을 확실히 시작시키기 위한 리플로우
       scrollUnroll.classList.add('open');
       resultView.classList.add('reveal');
+      // GA4: 두루마리 결과가 펼쳐진 횟수 (모드 이름만 — 개인정보 없음)
+      gaTrack('fortune_result_view', { fortune_mode: (lastFortune && lastFortune.mode === 'daily') ? 'daily' : 'year' });
       fortuneRevealAt = performance.now();
       fortuneRevealAfterBellMs = bellDiag.endedAt ? Math.round(fortuneRevealAt - bellDiag.endedAt) : null;
       bellDiag.fortuneRevealAt = Math.round(fortuneRevealAt);
