@@ -6176,6 +6176,138 @@ body[data-scene="4"] #embers{ opacity:.4; }
     return size;
   }
 
+  /* 부적 종류: 질문 선택(2순위)이 붙으면 f.question/f.topic을 우선 쓰고,
+     지금은 열쇠말·총운 첫 문장의 단어로 가늠합니다. 문양은 사진이 아니라
+     아래 Canvas 획으로 새로 그리며, 종류마다 모양이 다르고 매번 같습니다. */
+  function talismanType(f) {
+    var types = {
+      wish:   { key: 'wish',   name: '소원성취부' },
+      wealth: { key: 'wealth', name: '재물운부' },
+      love:   { key: 'love',   name: '애정운부' },
+      health: { key: 'health', name: '건강운부' }
+    };
+    var rules = [
+      { key: 'wealth', words: ['재물', '돈', '사업', '금전', '수입', '장사', '직업', '일운'] },
+      { key: 'love',   words: ['사랑', '인연', '애정', '연애', '결혼', '짝'] },
+      { key: 'health', words: ['건강', '몸', '병', '회복', '장수'] }
+    ];
+    var topic = String(f.question || f.topic || '');
+    var i, j;
+    if (topic) {
+      for (i = 0; i < rules.length; i++) {
+        for (j = 0; j < rules[i].words.length; j++) {
+          if (topic.indexOf(rules[i].words[j]) >= 0) return types[rules[i].key];
+        }
+      }
+      return types.wish;
+    }
+    var text = String(f.keyword || '') + ' ' + firstSentence(f.overall || '');
+    var best = null, bestAt = Infinity;
+    for (i = 0; i < rules.length; i++) {
+      for (j = 0; j < rules[i].words.length; j++) {
+        var at = text.indexOf(rules[i].words[j]);
+        if (at >= 0 && at < bestAt) { bestAt = at; best = rules[i].key; }
+      }
+    }
+    return best ? types[best] : types.wish;
+  }
+
+  /* 붓 획 하나: 점들을 부드럽게 잇고 굵기를 양끝에서 가늘게 해 붓 느낌을 냅니다. */
+  function talismanBrushStroke(ctx, pts, width, color) {
+    if (!pts || pts.length < 2) return;
+    var samples = [];
+    var p0 = pts[0], p1 = pts[1];
+    samples.push(p0);
+    for (var i = 1; i < pts.length - 1; i++) {
+      var mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+      for (var t = 0.25; t <= 1; t += 0.25) {
+        var u = 1 - t;
+        samples.push([
+          u * u * p0[0] + 2 * u * t * pts[i][0] + t * t * mx,
+          u * u * p0[1] + 2 * u * t * pts[i][1] + t * t * my
+        ]);
+      }
+      p0 = [mx, my];
+    }
+    samples.push(pts[pts.length - 1]);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (var pass = 0; pass < 2; pass++) {
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = pass === 0 ? 0.16 : 0.94;
+      for (var s = 1; s < samples.length; s++) {
+        var ratio = s / (samples.length - 1);
+        var taper = 0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, Math.max(0, ratio)));
+        ctx.lineWidth = Math.max(2, width * taper * (pass === 0 ? 1.35 : 1));
+        ctx.beginPath();
+        ctx.moveTo(samples[s - 1][0], samples[s - 1][1]);
+        ctx.lineTo(samples[s][0], samples[s][1]);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function talismanBrushCircle(ctx, cx, cy, r, width, color) {
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = color; ctx.globalAlpha = 0.94; ctx.lineWidth = width;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  /* 종류별 문양: 340x720 상자 안 좌표로 그린 획 목록입니다. */
+  function talismanGlyphStrokes(key) {
+    var box = function (x1, y1, x2, y2) {
+      return [
+        [[x1, y1 + 4], [(x1 + x2) / 2, y1 - 3], [x2, y1 + 4]],
+        [[x2, y1], [x2 + 4, (y1 + y2) / 2], [x2, y2]],
+        [[x2, y2 - 4], [(x1 + x2) / 2, y2 + 3], [x1, y2 - 4]],
+        [[x1, y2], [x1 - 4, (y1 + y2) / 2], [x1, y1]]
+      ];
+    };
+    var strokes = [], circles = [];
+    if (key === 'wealth') {
+      strokes.push([[48, 66], [170, 44], [292, 62]]);
+      strokes.push([[92, 96], [248, 96]]);
+      strokes.push([[78, 140], [262, 140]]);
+      strokes.push([[96, 140], [96, 218]], [[170, 128], [170, 228]], [[244, 140], [244, 218]]);
+      strokes.push([[78, 218], [262, 218]]);
+      circles.push([170, 372, 96, 30]);
+      strokes = strokes.concat(box(128, 330, 212, 414));
+      strokes.push([[60, 498], [170, 648], [280, 498]]);
+      strokes.push([[96, 544], [244, 544]], [[122, 592], [218, 592]]);
+      strokes.push([[170, 640], [170, 708]]);
+      circles.push([66, 44, 13, 11], [274, 40, 13, 11]);
+    } else if (key === 'love') {
+      strokes.push([[170, 118], [108, 52], [52, 92], [68, 168], [170, 246], [268, 326], [252, 414], [148, 472], [82, 542], [118, 642], [188, 702]]);
+      strokes.push([[170, 118], [232, 52], [288, 92], [272, 168], [170, 246], [72, 326], [88, 414], [192, 472], [258, 542], [222, 642], [152, 702]]);
+      strokes.push([[92, 36], [248, 92]], [[248, 36], [92, 92]]);
+      circles.push([84, 30, 12, 10], [256, 30, 12, 10], [170, 246, 17, 12]);
+    } else if (key === 'health') {
+      strokes.push([[42, 84], [170, 62], [298, 84]]);
+      strokes.push([[170, 58], [170, 566]]);
+      strokes.push([[98, 150], [76, 472]], [[242, 150], [264, 472]]);
+      strokes.push([[72, 196], [268, 196]], [[82, 282], [258, 282]], [[92, 368], [248, 368]], [[84, 454], [256, 454]]);
+      strokes = strokes.concat(box(118, 306, 222, 392));
+      strokes.push([[170, 566], [82, 700]], [[170, 566], [170, 708]], [[170, 566], [258, 700]]);
+      strokes.push([[66, 624], [274, 624]]);
+      circles.push([58, 46, 12, 10], [282, 46, 12, 10]);
+    } else {
+      strokes.push([[170, 108], [170, 586]]);
+      strokes.push([[76, 38], [264, 92]], [[264, 38], [76, 92]]);
+      strokes = strokes.concat(box(88, 124, 252, 212));
+      strokes.push([[88, 168], [252, 168]], [[170, 124], [170, 212]]);
+      strokes.push([[94, 226], [58, 330], [50, 440]], [[246, 226], [282, 330], [290, 440]]);
+      strokes = strokes.concat(box(98, 306, 242, 396));
+      strokes.push([[98, 351], [242, 351]]);
+      strokes = strokes.concat(box(90, 468, 250, 558));
+      strokes.push([[90, 513], [250, 513]]);
+      strokes.push([[118, 584], [86, 646], [112, 668], [72, 708]]);
+      strokes.push([[222, 584], [254, 646], [228, 668], [268, 708]]);
+      circles.push([66, 32, 13, 11], [274, 32, 13, 11]);
+    }
+    return { strokes: strokes, circles: circles };
+  }
+
   function drawTalismanCard(f) {
     var W = 1080, H = 1350;
     var canvas = document.createElement('canvas');
@@ -6183,105 +6315,87 @@ body[data-scene="4"] #embers{ opacity:.4; }
     var ctx = canvas.getContext('2d');
     var brush = '"East Sea Dokdo","Nanum Brush Script","Noto Serif KR",serif';
     var serif = '"Gowun Batang","Noto Serif KR","Nanum Myeongjo",serif';
-    var ink = '#2a1a10', red = '#9b2019', gold = '#9c7a36';
+    var type = talismanType(f);
     var i, x, y;
 
-    var bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#f8eed4'); bg.addColorStop(.55, '#f1e2c0'); bg.addColorStop(1, '#e3c995');
+    /* 어두운 배경 */
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#2b1a0c'); bg.addColorStop(.55, '#1c1108'); bg.addColorStop(1, '#100905');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-
-    var glow = ctx.createRadialGradient(W / 2, 390, 60, W / 2, 390, 720);
-    glow.addColorStop(0, 'rgba(255,252,238,.72)'); glow.addColorStop(1, 'rgba(255,252,238,0)');
+    var glow = ctx.createRadialGradient(W / 2, 540, 80, W / 2, 540, 760);
+    glow.addColorStop(0, 'rgba(214,144,52,.30)'); glow.addColorStop(1, 'rgba(214,144,52,0)');
     ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-
-    // 한지 결처럼 보이는 잔잔한 점무늬 (같은 결과에서는 항상 같은 무늬)
-    var rng = mulberry32(hashString(String(f.name || '') + '|' + String(f.keyword || '')));
-    for (i = 0; i < 900; i++) {
+    var rng = mulberry32(hashString(type.key + '|' + String(f.name || '') + '|' + String(f.keyword || '')));
+    for (i = 0; i < 260; i++) {
       x = rng() * W; y = rng() * H;
-      ctx.fillStyle = rng() > .5 ? 'rgba(122,82,38,.055)' : 'rgba(255,255,255,.16)';
-      ctx.beginPath(); ctx.arc(x, y, .7 + rng() * 1.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = rng() > .5 ? 'rgba(232,190,110,.10)' : 'rgba(255,240,210,.06)';
+      ctx.beginPath(); ctx.arc(x, y, .8 + rng() * 1.7, 0, Math.PI * 2); ctx.fill();
     }
 
-    ctx.strokeStyle = red; ctx.lineWidth = 7; ctx.strokeRect(42, 42, W - 84, H - 84);
-    ctx.strokeStyle = 'rgba(156,122,54,.75)'; ctx.lineWidth = 2; ctx.strokeRect(64, 64, W - 128, H - 128);
-    ctx.fillStyle = red;
-    [[64, 64], [W - 64, 64], [64, H - 64], [W - 64, H - 64]].forEach(function (p) {
-      ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(Math.PI / 4); ctx.fillRect(-11, -11, 22, 22); ctx.restore();
+    /* 노란 부적 종이 */
+    var px = 325, py = 58, pw = 430, ph = 972;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.62)'; ctx.shadowBlur = 46; ctx.shadowOffsetY = 20;
+    var paper = ctx.createLinearGradient(px, py, px + pw, py + ph);
+    paper.addColorStop(0, '#f8cf3d'); paper.addColorStop(.5, '#f4bd18'); paper.addColorStop(1, '#eaa90c');
+    ctx.fillStyle = paper; ctx.fillRect(px, py, pw, ph);
+    ctx.restore();
+    ctx.save();
+    ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
+    for (i = 0; i < 700; i++) {
+      x = px + rng() * pw; y = py + rng() * ph;
+      ctx.fillStyle = rng() > .5 ? 'rgba(146,96,10,.07)' : 'rgba(255,248,214,.13)';
+      ctx.beginPath(); ctx.arc(x, y, .7 + rng() * 1.9, 0, Math.PI * 2); ctx.fill();
+    }
+    var sheen = ctx.createLinearGradient(px, py, px + pw, py);
+    sheen.addColorStop(0, 'rgba(120,72,0,.16)'); sheen.addColorStop(.18, 'rgba(255,255,255,0)');
+    sheen.addColorStop(.82, 'rgba(255,255,255,0)'); sheen.addColorStop(1, 'rgba(120,72,0,.18)');
+    ctx.fillStyle = sheen; ctx.fillRect(px, py, pw, ph);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(122,78,8,.55)'; ctx.lineWidth = 3; ctx.strokeRect(px, py, pw, ph);
+
+    /* 붉은 문양 (종류별 획) — 상단 이름표 없이 문양만 크게 */
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var glyph = talismanGlyphStrokes(type.key);
+    var gs = 1.12;
+    var gx = W / 2 - 170 * gs, gy = py + 84;
+    glyph.strokes.forEach(function (pts) {
+      var moved = pts.map(function (p) { return [gx + p[0] * gs, gy + p[1] * gs]; });
+      talismanBrushStroke(ctx, moved, 27 * gs, '#bf2417');
+    });
+    glyph.circles.forEach(function (c) {
+      talismanBrushCircle(ctx, gx + c[0] * gs, gy + c[1] * gs, c[2] * gs, c[3] * gs, '#bf2417');
     });
 
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#7a4a22';
-    ctx.font = '700 34px ' + serif;
-    ctx.fillText('달빛 아래 오래된 점집', W / 2, 116);
-    ctx.fillStyle = ink; ctx.font = '400 124px ' + brush;
-    ctx.fillText('운명당', W / 2, 218);
-    ctx.fillStyle = red; ctx.font = '700 34px ' + serif;
-    ctx.fillText('運  命  堂', W / 2, 292);
+    /* 부적 아래 글자 */
+    var nameLine = String(f.name || '그대') + '님의 ' + type.name;
+    fitCanvasFont(ctx, nameLine, '400', 72, brush, 920);
+    ctx.fillStyle = '#f6e7c6'; ctx.fillText(nameLine, W / 2, 1106);
 
-    // 붉은 도장
-    ctx.save(); ctx.translate(884, 176); ctx.rotate(-.06);
-    ctx.fillStyle = red; ctx.fillRect(-64, -64, 128, 128);
-    ctx.strokeStyle = 'rgba(248,232,192,.85)'; ctx.lineWidth = 3; ctx.strokeRect(-50, -50, 100, 100);
-    ctx.fillStyle = '#f8e8c0'; ctx.font = '400 82px ' + brush;
-    ctx.fillText('福', 0, 6); ctx.restore();
+    var subLine = talismanNickname(f) + ' · 열쇠말 「' + String(f.keyword || '복') + '」';
+    fitCanvasFont(ctx, subLine, '700', 40, serif, 940);
+    ctx.fillStyle = '#d9b878'; ctx.fillText(subLine, W / 2, 1166);
 
-    ctx.strokeStyle = 'rgba(156,122,54,.65)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(150, 338); ctx.lineTo(930, 338); ctx.stroke();
-    ctx.save(); ctx.translate(W / 2, 338); ctx.rotate(Math.PI / 4); ctx.fillStyle = red; ctx.fillRect(-10, -10, 20, 20); ctx.restore();
-
-    var isDaily = f.mode === 'daily';
-    var modeLine = isDaily
-      ? ((f.day && f.day.dateLabel) || '') + ' ' + ((f.day && f.day.dayLabel) || '') + ' · 오늘의 점사'
-      : ((f.year && f.year.year) || '') + ' ' + ((f.year && f.year.ganji) || '') + '년 · 신년 사주';
-    ctx.fillStyle = '#7a4a22'; ctx.font = '700 36px ' + serif;
-    ctx.fillText(modeLine.trim(), W / 2, 392);
-
-    var nameLine = String(f.name || '그대') + ' 님의 한지 부적';
-    fitCanvasFont(ctx, nameLine, '700', 62, serif, 850);
-    ctx.fillStyle = ink; ctx.fillText(nameLine, W / 2, 462);
-
-    var nickname = talismanNickname(f);
-    fitCanvasFont(ctx, nickname, '400', 82, brush, 880);
-    ctx.fillStyle = red; ctx.fillText(nickname, W / 2, 552);
-
-    ctx.fillStyle = '#7a4a22'; ctx.font = '700 32px ' + serif;
-    ctx.fillText(isDaily ? '오늘의 열쇠말' : '올해의 열쇠말', W / 2, 632);
-    var keyword = String(f.keyword || '복');
-    fitCanvasFont(ctx, keyword, '400', 112, brush, 880);
-    ctx.fillStyle = ink; ctx.fillText(keyword, W / 2, 724);
-
-    ctx.font = '400 41px ' + serif; ctx.fillStyle = '#43301f';
-    var overallLines = wrapCanvasText(ctx, firstSentence(f.overall || ''), 820, 3);
-    overallLines.forEach(function (line, idx) { ctx.fillText(line, W / 2, 826 + idx * 58); });
-
-    var lucky = [
-      { label: '행운의 색', value: (f.luckColor && f.luckColor.name) || '', color: (f.luckColor && f.luckColor.hex) || '#d8b25c' },
-      { label: '행운의 숫자', value: String(f.luckNumber == null ? '' : f.luckNumber) },
-      { label: '행운의 방위', value: String(f.luckDir || '') }
-    ];
-    lucky.forEach(function (item, idx) {
-      var bx = 110 + idx * 300, by = 1012, bw = 260, bh = 122;
-      ctx.fillStyle = 'rgba(255,250,236,.58)'; ctx.fillRect(bx, by, bw, bh);
-      ctx.strokeStyle = 'rgba(156,122,54,.65)'; ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
-      ctx.fillStyle = '#7a4a22'; ctx.font = '700 29px ' + serif;
-      ctx.fillText(item.label, bx + bw / 2, by + 34);
-      ctx.fillStyle = ink; ctx.font = '700 43px ' + serif;
-      if (item.color) {
-        var valueWidth = ctx.measureText(item.value).width;
-        ctx.beginPath(); ctx.arc(bx + bw / 2 - valueWidth / 2 - 24, by + 82, 15, 0, Math.PI * 2);
-        ctx.fillStyle = item.color; ctx.fill();
-        ctx.strokeStyle = 'rgba(90,58,28,.45)'; ctx.stroke();
-        ctx.fillStyle = ink; ctx.fillText(item.value, bx + bw / 2 + 14, by + 84);
-      } else {
-        ctx.fillText(item.value, bx + bw / 2, by + 84);
+    var luckParts = [];
+    if (f.luckColor && f.luckColor.name) luckParts.push('행운의 색 ' + f.luckColor.name);
+    if (f.luckNumber != null && f.luckNumber !== '') luckParts.push('숫자 ' + f.luckNumber);
+    if (f.luckDir) luckParts.push('방위 ' + f.luckDir);
+    var luckLine = luckParts.join(' · ');
+    if (luckLine) {
+      fitCanvasFont(ctx, luckLine, '700', 40, serif, 880);
+      ctx.fillStyle = '#f0dcb2';
+      var luckWidth = ctx.measureText(luckLine).width;
+      if (f.luckColor && f.luckColor.hex) {
+        ctx.beginPath(); ctx.arc(W / 2 - luckWidth / 2 - 30, 1224, 15, 0, Math.PI * 2);
+        ctx.fillStyle = f.luckColor.hex; ctx.fill();
+        ctx.strokeStyle = 'rgba(246,231,198,.6)'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#f0dcb2';
       }
-    });
+      ctx.fillText(luckLine, W / 2, 1226);
+    }
 
-    ctx.font = '400 37px ' + serif; ctx.fillStyle = '#5a3520';
-    var quoteLines = wrapCanvasText(ctx, '동자의 한마디 · ' + String(f.quote || ''), 840, 2);
-    quoteLines.forEach(function (line, idx) { ctx.fillText(line, W / 2, 1170 + idx * 48); });
-
-    ctx.fillStyle = '#8a5a2a'; ctx.font = '700 29px ' + serif;
-    ctx.fillText('내 운세도 보러 가기 · hancum12.github.io/unmyeongdang', W / 2, 1260);
+    ctx.fillStyle = 'rgba(217,184,120,.85)'; ctx.font = '700 30px ' + serif;
+    ctx.fillText('운명당 · hancum12.github.io/unmyeongdang', W / 2, 1296);
     return canvas;
   }
 
