@@ -783,6 +783,28 @@ body[data-scene="4"] #embers{ opacity:.4; }
 .question-answer{ padding:clamp(13px,3vw,20px) 0; border-top:1px dashed rgba(130,90,40,.42); }
 .question-answer[hidden]{ display:none; }
 .question-answer .section-text{ margin:0; }
+/* 궁합 모드 — 상대 입력란과 결과 막대 그래프 */
+.partner-fields{ display:flex; flex-direction:column; gap:clamp(13px,3vw,18px); padding-top:4px; border-top:1px dashed rgba(130,90,40,.45); }
+.partner-fields[hidden]{ display:none; }
+.partner-head{ margin:2px 0 -4px; text-align:center; font-family:var(--font-brush); font-size:clamp(24px,6vw,30px); color:#7a1710; }
+#sajuForm[data-mode="match"] #fieldGender, #sajuForm[data-mode="match"] #fieldTime{ display:none; }
+.match-panel{ padding:clamp(14px,3.4vw,22px) 0; border-top:1px dashed rgba(130,90,40,.42); }
+.match-panel[hidden]{ display:none; }
+.match-score-row{ display:flex; align-items:baseline; justify-content:center; gap:10px; text-align:center; }
+.match-score{ font-family:var(--font-brush); font-size:clamp(64px,17vw,88px); line-height:1; color:#9a2219; }
+.match-score-unit{ font-family:var(--font-serif); font-size:clamp(15px,4vw,18px); font-weight:700; color:#6a4322; }
+.match-verdict{ margin:4px 0 16px; text-align:center; font-family:var(--font-serif); font-size:clamp(17px,4.6vw,21px); font-weight:700; line-height:1.5; color:#3b2413; word-break:keep-all; }
+.match-bars{ display:flex; flex-direction:column; gap:11px; margin:0 0 18px; }
+.match-bar-row{ display:flex; align-items:center; gap:10px; }
+.match-bar-label{ flex:0 0 52px; font-family:var(--font-serif); font-size:clamp(15px,4vw,17px); font-weight:700; color:#3b2413; }
+.match-bar-track{ flex:1 1 auto; height:16px; border-radius:999px; background:rgba(130,90,40,.18); border:1px solid rgba(130,90,40,.35); overflow:hidden; }
+.match-bar-fill{ height:100%; border-radius:999px; background:linear-gradient(90deg,#c98a2d,#9a2219); }
+.match-bar-score{ flex:0 0 52px; text-align:right; font-family:var(--font-serif); font-size:clamp(15px,4vw,17px); font-weight:700; color:#7a1710; }
+.match-point{ margin:0 0 12px; font-size:clamp(15px,4vw,17px); line-height:1.75; color:#3b2413; word-break:keep-all; }
+.match-point strong{ color:#7a1710; }
+#resultView.mode-match .fortune-section, #resultView.mode-match .lucky-row,
+#resultView.mode-match .samjae-box, #resultView.mode-match .tiktaka,
+#resultView.mode-match .summary-row{ display:none; }
 
 /* =========================================================
    SCENE 3 — 한지 날아와 펼쳐지는 사주 입력
@@ -2052,7 +2074,12 @@ body[data-scene="4"] #embers{ opacity:.4; }
               <button type="button" class="mode-btn is-active" id="modeBtnYear" role="radio" aria-checked="true" data-mode="year">
                 <span class="mode-ico" aria-hidden="true">🎍</span>
                 <span class="mode-name">신년 운세</span>
-                <span class="mode-sub">새해 흐름·삼재 3분 풀이</span>
+                <span class="mode-sub">새해 흐름·삼재 풀이</span>
+              </button>
+              <button type="button" class="mode-btn" id="modeBtnMatch" role="radio" aria-checked="false" data-mode="match">
+                <span class="mode-ico" aria-hidden="true">💞</span>
+                <span class="mode-name">궁합 보기</span>
+                <span class="mode-sub">두 사람 인연 풀이</span>
               </button>
             </div>
             <header class="form-head">
@@ -2136,6 +2163,40 @@ body[data-scene="4"] #embers{ opacity:.4; }
                   <svg class="sel-caret" viewBox="0 0 18 12" aria-hidden="true"><path d="M2 2 C5 5 7 9 9 9 C11 9 13 5 16 2" fill="none" stroke="#5a3a1c" stroke-width="2.2" stroke-linecap="round"/></svg>
                   <span class="ink-swipe" aria-hidden="true"></span>
                   <svg class="ink-underline" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6 C 54 3, 100 8.5, 152 5.4 S 250 7, 298 4"/></svg>
+                </div>
+              </div>
+              <div class="partner-fields" id="partnerFields" hidden>
+                <p class="partner-head">상대방 사주</p>
+                <div class="field" id="fieldPartnerName">
+                  <label class="field-label" for="partnerNameInput"><span class="num">五</span>상대 이름</label>
+                  <div class="ink-line-wrap">
+                    <input class="ink-input" type="text" id="partnerNameInput" name="partnerName" maxlength="20" placeholder="상대 이름을 적어 주세요" autocomplete="off" enterkeyhint="next">
+                    <svg class="ink-underline" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6.5 C 48 2.5, 96 8.5, 150 5.2 S 252 7.4, 298 3.8"/></svg>
+                  </div>
+                </div>
+                <div class="field" id="fieldPartnerBirth">
+                  <label class="field-label" for="partnerBirthYear"><span class="num">六</span>상대 생년월일</label>
+                  <div class="birth-row">
+                    <div class="select-wrap year">
+                      <select id="partnerBirthYear" name="partnerBirthYear" class="select-input empty" aria-label="상대 태어난 해"></select>
+                      <svg class="sel-caret" viewBox="0 0 18 12" aria-hidden="true"><path d="M2 2 C5 5 7 9 9 9 C11 9 13 5 16 2" fill="none" stroke="#5a3a1c" stroke-width="2.2" stroke-linecap="round"/></svg>
+                      <span class="ink-swipe" aria-hidden="true"></span>
+                      <svg class="ink-underline" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6 C 54 3, 100 8.5, 152 5.4 S 250 7, 298 4"/></svg>
+                    </div>
+                    <div class="select-wrap">
+                      <select id="partnerBirthMonth" name="partnerBirthMonth" class="select-input empty" aria-label="상대 태어난 달"></select>
+                      <svg class="sel-caret" viewBox="0 0 18 12" aria-hidden="true"><path d="M2 2 C5 5 7 9 9 9 C11 9 13 5 16 2" fill="none" stroke="#5a3a1c" stroke-width="2.2" stroke-linecap="round"/></svg>
+                      <span class="ink-swipe" aria-hidden="true"></span>
+                      <svg class="ink-underline" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5.5 C 60 8, 110 3.5, 160 6 S 250 4.5, 298 6"/></svg>
+                    </div>
+                    <div class="select-wrap">
+                      <select id="partnerBirthDay" name="partnerBirthDay" class="select-input empty" aria-label="상대 태어난 날"></select>
+                      <svg class="sel-caret" viewBox="0 0 18 12" aria-hidden="true"><path d="M2 2 C5 5 7 9 9 9 C11 9 13 5 16 2" fill="none" stroke="#5a3a1c" stroke-width="2.2" stroke-linecap="round"/></svg>
+                      <span class="ink-swipe" aria-hidden="true"></span>
+                      <svg class="ink-underline" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6.5 C 46 3, 104 8.5, 156 5 S 252 7.5, 298 4"/></svg>
+                    </div>
+                  </div>
+                  <p class="field-hint" id="partnerZodiacHint">상대 생년을 고르면 띠가 여기에 함께 적혀요.</p>
                 </div>
               </div>
             </div>
@@ -2224,6 +2285,14 @@ body[data-scene="4"] #embers{ opacity:.4; }
                   <span id="summaryTime" class="summary-time" hidden aria-live="off">00:00 / 03:30</span>
                 </div>
               </header>
+
+              <section class="match-panel ink-item" id="matchPanel" style="--delay:.5s" aria-label="두 사람 궁합 결과" hidden>
+                <div class="match-score-row"><span class="match-score" id="matchScore"></span><span class="match-score-unit">/ 100점</span></div>
+                <p class="match-verdict" id="matchVerdict"></p>
+                <div class="match-bars" id="matchBars"></div>
+                <p class="match-point"><strong>찰떡 포인트</strong> · <span id="matchGood"></span></p>
+                <p class="match-point"><strong>조심 포인트</strong> · <span id="matchCare"></span></p>
+              </section>
 
               <section class="fortune-section ink-item" style="--delay:.5s" data-fortune="overall" id="sectionOverall" aria-label="총운 상세 보기">
                 <div class="section-head">
@@ -3811,10 +3880,11 @@ body[data-scene="4"] #embers{ opacity:.4; }
      ===================================================== */
   var MODE_DESC = {
     year: '이름과 태어난 날을 붓으로 적어 주시면, 동자가 새해의 기운을 펼쳐 볼게요.',
-    daily: '이름과 태어난 날을 붓으로 적어 주시면, 동자가 오늘 날짜·일진에 맞춰 오늘의 기운을 펼쳐 볼게요.'
+    daily: '이름과 태어난 날을 붓으로 적어 주시면, 동자가 오늘 날짜·일진에 맞춰 오늘의 기운을 펼쳐 볼게요.',
+    match: '두 사람의 이름과 태어난 날을 적어 주시면, 동자가 인연의 실을 맞춰 볼게요.'
   };
   function setReadingMode(mode) {
-    readingMode = (mode === 'daily') ? 'daily' : 'year';
+    readingMode = (mode === 'daily' || mode === 'match') ? mode : 'year';
     $$('#modeSelect .mode-btn').forEach(function (b) {
       var on = b.getAttribute('data-mode') === readingMode;
       b.classList.toggle('is-active', on);
@@ -3825,12 +3895,16 @@ body[data-scene="4"] #embers{ opacity:.4; }
     var t = getDayInfo();
     var ft = $('#formToday');
     if (ft) {
-      ft.textContent = readingMode === 'daily' ? dailyBasisText(t) : todayBasisText(t);
+      ft.textContent = readingMode === 'match' ? '두 사람 인연 풀이' : (readingMode === 'daily' ? dailyBasisText(t) : todayBasisText(t));
       ft.setAttribute('data-date', t.date);
       ft.setAttribute('data-ganji', t.ganji);
     }
     var formEl = $('#sajuForm');
     if (formEl) formEl.setAttribute('data-mode', readingMode);
+    var partnerFields = $('#partnerFields');
+    if (partnerFields) partnerFields.hidden = readingMode !== 'match';
+    var sealCap = $('#sealCaption');
+    if (sealCap && !stampBusy) sealCap.textContent = readingMode === 'match' ? '궁합 보기' : '점사 보기';
     return readingMode;
   }
   $$('#modeSelect .mode-btn').forEach(function (b) {
@@ -3838,7 +3912,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
       var prevMode = readingMode;
       var nextMode = setReadingMode(b.getAttribute('data-mode'));
       // GA4: 점사 모드 버튼 클릭 (실제로 선택이 바뀐 때만 — fortune_mode_daily / fortune_mode_newyear)
-      if (nextMode !== prevMode) {
+      if (nextMode !== prevMode && nextMode !== 'match') {
         gaTrack(nextMode === 'daily' ? 'fortune_mode_daily' : 'fortune_mode_newyear', { fortune_mode: nextMode });
       }
     });
@@ -4170,6 +4244,13 @@ body[data-scene="4"] #embers{ opacity:.4; }
   var timeSel = $('#birthTime');
   var zodiacHint = $('#zodiacHint');
   var formError = $('#formError');
+  var partnerNameInput = $('#partnerNameInput');
+  var partnerYearSel = $('#partnerBirthYear');
+  var partnerMonthSel = $('#partnerBirthMonth');
+  var partnerDaySel = $('#partnerBirthDay');
+  var partnerZodiacHint = $('#partnerZodiacHint');
+  var fieldPartnerName = $('#fieldPartnerName');
+  var fieldPartnerBirth = $('#fieldPartnerBirth');
   var fieldName = $('#fieldName');
   var fieldGender = $('#fieldGender');
   var fieldBirth = $('#fieldBirth');
@@ -4223,7 +4304,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
     stampTimers = [];
     stampBusy = false;
     submitBtn.disabled = false;
-    sealCaption.textContent = '점사 보기';
+    sealCaption.textContent = readingMode === 'match' ? '궁합 보기' : '점사 보기';
     stampImprint.classList.remove('slam');
     sajuForm.classList.remove('stamping', 'shake');
     clearInvalid();
@@ -4276,6 +4357,24 @@ body[data-scene="4"] #embers{ opacity:.4; }
     }
   }
 
+  function rebuildPartnerDays(preferred) {
+    if (!partnerDaySel) return;
+    var y = partnerYearSel.value ? Number(partnerYearSel.value) : 0;
+    var m = partnerMonthSel.value ? Number(partnerMonthSel.value) : 0;
+    var max = daysInMonth(y, m);
+    var keep = (preferred !== undefined) ? preferred : partnerDaySel.value;
+    partnerDaySel.innerHTML = '';
+    partnerDaySel.appendChild(optionEl('', '일', true));
+    for (var d = 1; d <= max; d++) partnerDaySel.appendChild(optionEl(String(d), d + '일'));
+    partnerDaySel.value = (keep && Number(keep) <= max) ? String(keep) : '';
+  }
+  function updatePartnerZodiac() {
+    if (!partnerZodiacHint || !partnerYearSel) return;
+    var y = Number(partnerYearSel.value);
+    if (!y) { partnerZodiacHint.textContent = '상대 생년을 고르면 띠가 여기에 함께 적혀요.'; return; }
+    var idx = ((y - 4) % 12 + 12) % 12;
+    partnerZodiacHint.textContent = y + '년생 · ' + getYearInfo(y).ganji + '년 ' + ZODIAC[idx].name + '띠';
+  }
   function fillBirthOptions() {
     var thisYear = new Date().getFullYear();
     yearSel.innerHTML = '';
@@ -4291,6 +4390,17 @@ body[data-scene="4"] #embers{ opacity:.4; }
     daySel.innerHTML = '';
     rebuildDays('');
     daySel.value = '';
+    if (partnerYearSel && partnerMonthSel) {
+      partnerYearSel.innerHTML = ''; partnerMonthSel.innerHTML = '';
+      partnerYearSel.appendChild(optionEl('', '해', true));
+      for (var py = thisYear; py >= 1920; py--) partnerYearSel.appendChild(optionEl(String(py), py + '년'));
+      partnerYearSel.value = '';
+      partnerMonthSel.appendChild(optionEl('', '월', true));
+      for (var pm = 1; pm <= 12; pm++) partnerMonthSel.appendChild(optionEl(String(pm), pm + '월'));
+      partnerMonthSel.value = '';
+      rebuildPartnerDays('');
+      updatePartnerZodiac();
+    }
   }
 
   function updateZodiac() {
@@ -4308,7 +4418,8 @@ body[data-scene="4"] #embers{ opacity:.4; }
   }
 
   function updateSelectStates() {
-    [yearSel, monthSel, daySel, timeSel].forEach(function (sel) {
+    [yearSel, monthSel, daySel, timeSel, partnerYearSel, partnerMonthSel, partnerDaySel].forEach(function (sel) {
+      if (!sel) return;
       var wrap = sel.closest('.select-wrap');
       var empty = !sel.value && sel.id !== 'birthTime';
       sel.classList.toggle('empty', empty);
@@ -4328,7 +4439,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   }
 
   function clearInvalid() {
-    [fieldName, fieldGender, fieldBirth, fieldTime].forEach(function (f) { if (f) f.classList.remove('invalid'); });
+    [fieldName, fieldGender, fieldBirth, fieldTime, fieldPartnerName, fieldPartnerBirth].forEach(function (f) { if (f) f.classList.remove('invalid'); });
     formError.textContent = '';
   }
   function clearFieldError(field) {
@@ -4349,6 +4460,10 @@ body[data-scene="4"] #embers{ opacity:.4; }
   monthSel.addEventListener('change', function () { rebuildDays(); updateZodiac(); updateSelectStates(); flashBrush(monthSel); clearFieldError(fieldBirth); });
   daySel.addEventListener('change', function () { updateZodiac(); updateSelectStates(); flashBrush(daySel); clearFieldError(fieldBirth); });
   timeSel.addEventListener('change', function () { updateSelectStates(); flashBrush(timeSel); clearFieldError(fieldTime); });
+  if (partnerYearSel) partnerYearSel.addEventListener('change', function () { rebuildPartnerDays(); updatePartnerZodiac(); updateSelectStates(); flashBrush(partnerYearSel); clearFieldError(fieldPartnerBirth); });
+  if (partnerMonthSel) partnerMonthSel.addEventListener('change', function () { rebuildPartnerDays(); updatePartnerZodiac(); updateSelectStates(); flashBrush(partnerMonthSel); clearFieldError(fieldPartnerBirth); });
+  if (partnerDaySel) partnerDaySel.addEventListener('change', function () { updateSelectStates(); flashBrush(partnerDaySel); clearFieldError(fieldPartnerBirth); });
+  if (partnerNameInput) partnerNameInput.addEventListener('input', function () { clearFieldError(fieldPartnerName); });
 
   nameInput.addEventListener('focus', function () { nameWrap.classList.add('focused'); updateBrushFollow(); });
   nameInput.addEventListener('blur', function () { nameWrap.classList.remove('focused'); });
@@ -4479,7 +4594,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
       nameInput.focus();
       return;
     }
-    if (!genderInput) {
+    if (!genderInput && readingMode !== 'match') {
       showFormError('남 아니면 여, 성별을 하나 골라 주세요.', fieldGender);
       var firstGender = $('input[name="gender"]', sajuForm);
       if (firstGender) firstGender.focus();
@@ -4503,15 +4618,49 @@ body[data-scene="4"] #embers{ opacity:.4; }
       return;
     }
 
+    var partner = null;
+    if (readingMode === 'match') {
+      var partnerName = partnerNameInput ? partnerNameInput.value.replace(/\s+/g, ' ').trim() : '';
+      var py2 = partnerYearSel && partnerYearSel.value ? Number(partnerYearSel.value) : 0;
+      var pm2 = partnerMonthSel && partnerMonthSel.value ? Number(partnerMonthSel.value) : 0;
+      var pd2 = partnerDaySel && partnerDaySel.value ? Number(partnerDaySel.value) : 0;
+      if (!partnerName) {
+        showFormError('상대 이름을 적어 주세요.', fieldPartnerName);
+        if (partnerNameInput) partnerNameInput.focus();
+        return;
+      }
+      if (partnerName.length > 20) {
+        showFormError('상대 이름은 20자 안으로 적어 주세요.', fieldPartnerName);
+        if (partnerNameInput) partnerNameInput.focus();
+        return;
+      }
+      if (!py2 || !pm2 || !pd2) {
+        showFormError('상대 생년월일을 해·달·날 모두 골라 주세요.', fieldPartnerBirth);
+        if (!py2) partnerYearSel.focus(); else if (!pm2) partnerMonthSel.focus(); else partnerDaySel.focus();
+        return;
+      }
+      if (pd2 > daysInMonth(py2, pm2)) {
+        showFormError(py2 + '년 ' + pm2 + '월은 ' + daysInMonth(py2, pm2) + '일까지 있어요. 상대 날짜를 다시 확인해 주세요.', fieldPartnerBirth);
+        partnerDaySel.focus();
+        return;
+      }
+      if (new Date(py2, pm2 - 1, pd2).getTime() > today.getTime()) {
+        showFormError('아직 오지 않은 날짜예요. 상대 생년월일을 다시 확인해 주세요.', fieldPartnerBirth);
+        return;
+      }
+      partner = { name: partnerName, year: py2, month: pm2, day: pd2 };
+    }
+
     lastData = {
       name: name,
-      gender: genderInput.value,
+      gender: genderInput ? genderInput.value : '',
       calendar: calInput ? calInput.value : '양력',
       year: y,
       month: m,
       day: d,
       hour: (timeKey && HOURS[timeKey]) ? timeKey : 'unknown',
-      mode: readingMode
+      mode: readingMode,
+      partner: partner
     };
 
     // 이 사용자에게 나올 풀이 음성(신년: ./audio/summary_{idx}.mp3 · 오늘의 점사: ./audio/daily_{idx}.mp3)을
@@ -5231,10 +5380,104 @@ body[data-scene="4"] #embers{ opacity:.4; }
        설정돼 있으면 startFortune() 이 이 샘플을 먼저 그린 뒤, fetchGeminiFortune(input) 결과로
        buildFortune(data, gemini) 를 다시 그려 맞춤 운세로 덮어씁니다. (실패·미입력 시 샘플 유지)
      ===================================================== */
+
+  /* =====================================================
+     💞 두 사람 궁합 — 띠 상성(branchRelationInfo) × 오행 상성으로 결정적 계산
+     · 순서를 바꿔도 같은 점수: 두 생년월일을 정렬해 씨앗으로 쓰고, 상성 점수도 대칭으로 계산
+     · API 호출 없이 이 화면 안에서만 계산합니다.
+     ===================================================== */
+  var MATCH_ELEM_KEY = { '나무': 'wood', '불': 'fire', '흙': 'earth', '쇠': 'metal', '물': 'water' };
+  function matchElemScore(aKey, bKey) {
+    if (aKey === bKey) return 2;                                   // 비화: 같은 기운
+    if (ELEM_GEN[aKey] === bKey || ELEM_GEN[bKey] === aKey) return 3; // 상생
+    return -2;                                                     // 상극
+  }
+  function buildMatchFortune(d) {
+    var partner = d.partner || { name: '상대', year: d.year, month: d.month, day: d.day };
+    var zIdxA = ((d.year - 4) % 12 + 12) % 12;
+    var zIdxB = ((partner.year - 4) % 12 + 12) % 12;
+    var zA = ZODIAC[zIdxA], zB = ZODIAC[zIdxB];
+    var rel = branchRelationInfo(zIdxA, zIdxB);
+    var elemScore = matchElemScore(MATCH_ELEM_KEY[zA.elem], MATCH_ELEM_KEY[zB.elem]);
+    var dates = [
+      [d.year, d.month, d.day].join('-'),
+      [partner.year, partner.month, partner.day].join('-')
+    ].sort();
+    var rng = mulberry32(hashString('match|' + dates.join('|')));
+    var pick = makePicker(rng);
+    var base = 70 + rel.score * 3 + elemScore * 2;
+    var areaDefs = [
+      { name: '끌림', w: 1.15 }, { name: '소통', w: 1.0 }, { name: '가치관', w: 0.95 },
+      { name: '안정', w: 1.05 }, { name: '성장', w: 0.9 }
+    ];
+    var areas = areaDefs.map(function (a) {
+      var v = Math.round(base + (rng() * 22 - 11) * a.w + (a.name === '끌림' ? rel.score : 0));
+      return { name: a.name, score: Math.max(48, Math.min(98, v)) };
+    });
+    var total = Math.round(areas.reduce(function (sum, a) { return sum + a.score; }, 0) / areas.length);
+    var verdict = total >= 90 ? '찰떡처럼 붙는 천생연분이라네!'
+      : total >= 82 ? '서로 복을 부르는 좋은 인연이라네.'
+      : total >= 74 ? '맞춰 갈수록 단단해지는 인연이라네.'
+      : total >= 66 ? '다름이 매력이 되는 인연이라네.'
+      : '천천히 알아 갈수록 깊어지는 인연이라네.';
+    var best = areas.slice().sort(function (a, b) { return b.score - a.score; })[0];
+    var worst = areas.slice().sort(function (a, b) { return a.score - b.score; })[0];
+    var goodLines = {
+      '끌림': '처음 끌린 마음이 식지 않는 결이라, 함께 있으면 분위기가 먼저 풀린다네.',
+      '소통': '말이 잘 통하는 결이라, 작은 이야기도 웃음으로 이어진다네.',
+      '가치관': '중요하게 여기는 것이 닮아, 큰 결정에서 손발이 잘 맞는다네.',
+      '안정': '곁에 있으면 마음이 놓이는 결이라, 오래 볼수록 든든해진다네.',
+      '성장': '서로를 더 나은 쪽으로 끌어 주는 결이라, 함께 크는 맛이 있다네.'
+    };
+    var careLines = {
+      '끌림': '설렘이 가라앉는 날엔 서운함을 쌓지 말고, 작은 표현을 먼저 건네 보게.',
+      '소통': '말이 엇갈릴 때는 바로 결론짓지 말고, 한 번 더 물어 확인해 보게.',
+      '가치관': '돈과 시간 쓰는 방식은 미리 솔직히 맞춰 두면 다툴 일이 준다네.',
+      '안정': '익숙함에 기대어 표현을 아끼면 서운함이 쌓이니, 고맙다는 말을 자주 하게.',
+      '성장': '서로 바꾸려 들기보다, 각자 잘하는 쪽을 응원해 주는 편이 오래간다네.'
+    };
+    var keyword = pick(['붉은 실', '찰떡 인연', '따뜻한 동행', '서로의 복', '단단한 약속', '웃음 꽃']);
+    var luckColor = pick(LUCKY_COLORS);
+    var luckNumber = 1 + Math.floor(rng() * 9);
+    var luckDir = pick(LUCKY_DIRS);
+    var quote = pick([
+      '인연은 맞추는 게 아니라, 맞춰 가는 재미라네.',
+      '두 사람의 실이 엉킬 때도 있지만, 풀어 가는 손이 더 단단해진다네.',
+      '서로 다른 기운이 만나야 밥도 맛있고 삶도 맛있어진다네.',
+      '오늘 건넨 작은 다정함이 내일의 복으로 돌아온다네.'
+    ]);
+    var overall = d.name + ' 그대(' + zA.name + '띠)와 ' + partner.name + ' 님(' + zB.name + '띠)의 인연은 ' + rel.label + '의 결이라네. ' + rel.summary + ' 궁합 총점은 ' + total + '점, ' + verdict;
+    return {
+      mode: 'match',
+      zodiac: zA,
+      partnerZodiac: zB,
+      partnerName: partner.name,
+      hour: null,
+      data: d,
+      name: d.name,
+      overall: overall,
+      wealth: '두 사람이 함께하면 ' + best.name + ' 기운이 복을 부른다네. ' + goodLines[best.name],
+      health: '서로 챙기는 마음이 건강의 복이라네. ' + careLines[worst.name],
+      caution: '조심할 것은 ' + worst.name + ' 쪽이라네. ' + careLines[worst.name],
+      overallStars: Math.max(3, Math.min(5, Math.round(total / 20))),
+      wealthStars: 4, healthStars: 4,
+      luckColor: luckColor, luckNumber: luckNumber, luckDir: luckDir,
+      keyword: keyword, overallIdx: 0, summary: verdict, quote: quote,
+      details: {}, samjae: null,
+      question: '연애', topic: '연애',
+      match: {
+        total: total, verdict: verdict, areas: areas,
+        good: goodLines[best.name], care: careLines[worst.name],
+        relationLabel: rel.label
+      }
+    };
+  }
+
   function generateFortuneReading(input) {
     var data = normalizeFortuneInput(input);
     // ☀️ 오늘의 점사 모드 — 오늘(Asia/Seoul) 일진·상성 계산 풀이
     if (data && data.mode === 'daily') return buildDailyFortune(data);
+    if (data && data.mode === 'match') return buildMatchFortune(data);
     return buildFortune(data);
   }
 
@@ -5243,7 +5486,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   function generateFortuneReadingAsync(input) {
     var data = normalizeFortuneInput(input);
     var sample = generateFortuneReading(data);
-    if (sample.mode === 'daily' || !isGeminiReady()) return Promise.resolve(sample);
+    if (sample.mode === 'daily' || sample.mode === 'match' || !isGeminiReady()) return Promise.resolve(sample);
     return fetchGeminiFortune(input).then(function (gemini) {
       if (!gemini) return sample;
       var enhanced = buildFortune(data, gemini);
@@ -5946,31 +6189,41 @@ body[data-scene="4"] #embers{ opacity:.4; }
 
   function renderFortune(f) {
     // 법당에서 고른 질문을 결과에 실어 부적 종류 선택(talismanType)과 이어 줍니다.
-    f.question = selectedQuestion || f.question || '';
-    f.topic = f.question;
+    if (f.mode === 'match') { f.question = '연애'; f.topic = '연애'; }
+    else { f.question = selectedQuestion || f.question || ''; f.topic = f.question; }
     lastFortune = f;
     var isDaily = (f.mode === 'daily');
+    var isMatch = (f.mode === 'match');
     if (scenes[4]) scenes[4].classList.toggle('mode-daily', isDaily);
-    if (resultView) resultView.classList.toggle('mode-daily', isDaily);
+    if (resultView) {
+      resultView.classList.toggle('mode-daily', isDaily);
+      resultView.classList.toggle('mode-match', isMatch);
+    }
 
     // 두루마리 머리말 — 모드별 날짜·제목·기준 문구
-    $('#resYear').textContent = isDaily
-      ? (f.day.dateLabel + ' · ' + f.day.dayLabel)
-      : (yearHanja(f.year.year) + ' ' + f.year.hanja + ' · 新年運勢');
-    $('#resToday').textContent = isDaily ? dailyBasisText(f.day) : todayBasisText();
+    $('#resYear').textContent = isMatch
+      ? '緣 · 두 사람 궁합'
+      : isDaily
+        ? (f.day.dateLabel + ' · ' + f.day.dayLabel)
+        : (yearHanja(f.year.year) + ' ' + f.year.hanja + ' · 新年運勢');
+    $('#resToday').textContent = isMatch
+      ? (f.match.relationLabel + ' · 두 사람 인연 풀이')
+      : isDaily ? dailyBasisText(f.day) : todayBasisText();
     var modeTitleEl = $('#resModeTitle');
-    if (modeTitleEl) modeTitleEl.textContent = isDaily ? '오늘의 점사' : '신년 사주';
-    $('#resName').textContent = f.name;
-    $('#resGender').textContent = f.data.gender + '성';
-    $('#resBirth').textContent = f.data.calendar + ' ' + f.data.year + '년 ' + f.data.month + '월 ' + f.data.day + '일 · ' + f.zodiac.name + '띠';
-    $('#resTime').textContent = f.hour ? (f.hour.label + ' · ' + f.hour.range) : '태어난 시 모름';
+    if (modeTitleEl) modeTitleEl.textContent = isMatch ? '궁합 풀이' : isDaily ? '오늘의 점사' : '신년 사주';
+    $('#resName').textContent = isMatch ? (f.name + '님과 ' + f.partnerName) : f.name;
+    $('#resGender').textContent = isMatch ? (f.name + ' ' + f.zodiac.name + '띠') : (f.data.gender + '성');
+    $('#resBirth').textContent = isMatch
+      ? (f.partnerName + ' ' + f.partnerZodiac.name + '띠')
+      : (f.data.calendar + ' ' + f.data.year + '년 ' + f.data.month + '월 ' + f.data.day + '일 · ' + f.zodiac.name + '띠');
+    $('#resTime').textContent = isMatch ? '두 사람 인연' : (f.hour ? (f.hour.label + ' · ' + f.hour.range) : '태어난 시 모름');
     var kwLabel = $('#resKeywordLabel');
-    if (kwLabel) kwLabel.textContent = isDaily ? '오늘의 열쇠말' : '올해의 열쇠말';
+    if (kwLabel) kwLabel.textContent = isMatch ? '궁합 열쇠말' : isDaily ? '오늘의 열쇠말' : '올해의 열쇠말';
     $('#resKeyword').textContent = f.keyword;
     if (geminiFortuneBadge) geminiFortuneBadge.hidden = !f.geminiEnhanced;
 
     // 섹션 제목·인장 — 신년(올해…) ↔ 오늘의 점사(오늘…, 개운 처방)
-    var sec = SECTION_META[isDaily ? 'daily' : 'year'];
+    var sec = SECTION_META[isDaily ? 'daily' : 'year']; // 궁합은 섹션을 숨기므로 year 문구로 둠
     [['Overall', 0], ['Wealth', 1], ['Health', 2], ['Caution', 3]].forEach(function (pair) {
       var sealEl = $('#seal' + pair[0]), titleEl = $('#title' + pair[0]);
       if (sealEl) {
@@ -6025,11 +6278,26 @@ body[data-scene="4"] #embers{ opacity:.4; }
     });
     // 삼재(三災)는 신년 운세 전용 — 오늘의 점사에서는 숨김
     var samjaeBoxEl = $('#samjaeBox');
-    if (samjaeBoxEl) samjaeBoxEl.hidden = isDaily;
-    if (!isDaily) renderSamjae(f);
+    if (samjaeBoxEl) samjaeBoxEl.hidden = isDaily || isMatch;
+    if (!isDaily && !isMatch) renderSamjae(f);
+    var matchPanel = $('#matchPanel');
+    if (matchPanel) {
+      matchPanel.hidden = !isMatch;
+      if (isMatch && f.match) {
+        $('#matchScore').textContent = String(f.match.total);
+        $('#matchVerdict').textContent = f.match.verdict;
+        $('#matchBars').innerHTML = f.match.areas.map(function (a) {
+          return '<div class="match-bar-row"><span class="match-bar-label">' + escHtml(a.name) + '</span>' +
+            '<span class="match-bar-track"><span class="match-bar-fill" style="display:block;width:' + a.score + '%"></span></span>' +
+            '<span class="match-bar-score">' + a.score + '점</span></div>';
+        }).join('');
+        $('#matchGood').textContent = f.match.good;
+        $('#matchCare').textContent = f.match.care;
+      }
+    }
     // 問 빠른 질문 칩도 모드에 맞게
     updateChatChips(isDaily);
-    renderQuestionAnswer(f);
+    if (isMatch) { var qa = $('#questionAnswer'); if (qa) qa.hidden = true; } else renderQuestionAnswer(f);
   }
 
   /* 고른 질문에 맞는 짧은 풀이 — 기존 결과 문장을 활용해 결정적으로 만듭니다. */
@@ -6153,6 +6421,21 @@ body[data-scene="4"] #embers{ opacity:.4; }
     return (m ? m[0] : String(s)).trim();
   }
   function buildShareText(f) {
+    if (f.mode === 'match') {
+      return [
+        '🕯️ 운명당 · 두 사람 궁합',
+        f.name + '님과 ' + f.partnerName + '님의 궁합 ' + f.match.total + '점',
+        f.match.verdict,
+        '궁합 열쇠말: ' + f.keyword,
+        '',
+        f.match.areas.map(function (a) { return a.name + ' ' + a.score + '점'; }).join(' · '),
+        '[찰떡 포인트] ' + f.match.good,
+        '[조심 포인트] ' + f.match.care,
+        '[행운] 색 ' + f.luckColor.name + ' · 숫자 ' + f.luckNumber + ' · 방위 ' + f.luckDir,
+        '',
+        '동자의 한마디: ' + f.quote
+      ].join('\n');
+    }
     if (f.mode === 'daily') {
       return [
         '🕯️ 운명당 · ' + f.day.dateLabel + ' ' + f.day.dayLabel + ' 오늘의 점사',
@@ -6213,7 +6496,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   function shareFortune() {
     if (!lastFortune) return;
     var text = buildShareText(lastFortune);
-    var title = '운명당 · 댕기 동자의 ' + (lastFortune.mode === 'daily' ? '오늘의 점사' : '신년 사주');
+    var title = '운명당 · 댕기 동자의 ' + (lastFortune.mode === 'match' ? '두 사람 궁합' : lastFortune.mode === 'daily' ? '오늘의 점사' : '신년 사주');
     if (navigator.share) {
       try {
         navigator.share({ title: title, text: text }).then(function () {
@@ -6302,6 +6585,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
       { key: 'love',   words: ['사랑', '인연', '애정', '연애', '결혼', '짝'] },
       { key: 'health', words: ['건강', '몸', '병', '회복', '장수'] }
     ];
+    if (f.mode === 'match') return types.love;
     var topic = String(f.question || f.topic || '');
     var i, j;
     if (topic) {
@@ -6479,11 +6763,15 @@ body[data-scene="4"] #embers{ opacity:.4; }
     });
 
     /* 부적 아래 글자 */
-    var nameLine = String(f.name || '그대') + '님의 ' + type.name;
+    var nameLine = (f.mode === 'match' && f.partnerName)
+      ? String(f.name || '그대') + '님과 ' + String(f.partnerName) + '님의 ' + type.name
+      : String(f.name || '그대') + '님의 ' + type.name;
     fitCanvasFont(ctx, nameLine, '400', 72, brush, 920);
     ctx.fillStyle = '#f6e7c6'; ctx.fillText(nameLine, W / 2, 1106);
 
-    var subLine = talismanNickname(f) + ' · 열쇠말 「' + String(f.keyword || '복') + '」';
+    var subLine = (f.mode === 'match' && f.match)
+      ? '궁합 ' + f.match.total + '점 · 열쇠말 「' + String(f.keyword || '복') + '」'
+      : talismanNickname(f) + ' · 열쇠말 「' + String(f.keyword || '복') + '」';
     fitCanvasFont(ctx, subLine, '700', 40, serif, 940);
     ctx.fillStyle = '#d9b878'; ctx.fillText(subLine, W / 2, 1166);
 
@@ -6611,6 +6899,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   /* ---------- 폼 초기화 후 대문으로 ---------- */
   function resetFormForNewPerson() {
     sajuForm.reset();
+    setReadingMode('year');
     lastLen = 0;
     fillBirthOptions();
     updateZodiac();
@@ -6722,6 +7011,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
     playBellNow: playBellNow, playSummary: playSummary, stopSummary: stopSummary,
     // 오늘의 점사 검증용 읽기 전용 도우미
     buildDailyFortune: buildDailyFortune,
+    buildMatchFortune: buildMatchFortune,
     dailyBasisText: dailyBasisText,
     getReadingMode: function () { return readingMode; },
     setReadingMode: setReadingMode,
@@ -6760,6 +7050,11 @@ body[data-scene="4"] #embers{ opacity:.4; }
   var DAILY_LOADING_LABEL_2 = '오늘의 기운을 헤아리는 중';
   var DAILY_LOADING_SUB_2 = '동자가 오늘 꼭 챙길 개운 처방을 적는 중이네';
   function isLoadingDaily() { return !!(lastData && lastData.mode === 'daily'); }
+  function isLoadingMatch() { return !!(lastData && lastData.mode === 'match'); }
+  var MATCH_LOADING_LABEL_1 = '방울을 흔들며 두 사람 인연을 보는 중';
+  var MATCH_LOADING_SUB_1 = '동자가 두 사람의 붉은 실을 맞춰 보는 중이네';
+  var MATCH_LOADING_LABEL_2 = '인연의 기운을 살피는 중';
+  var MATCH_LOADING_SUB_2 = '동자가 찰떡인 곳과 조심할 곳을 헤아리는 중이네';
   var FORTUNE_REVEAL_SUMMARY_DELAY_MS = 400;  // 두루마리 등장 → 동자 풀이 시작 간격 (0.3~0.5초)
   var BELL_SKIP_GUARD_MS = 2600;              // 음소거·방울 스킵 시 안전 전환 대기 (2.5~3초)
 
@@ -6785,8 +7080,9 @@ body[data-scene="4"] #embers{ opacity:.4; }
       loadingTextTimers.push(setTimeout(function () {
         if (loadingView.hidden) return;
         var daily = isLoadingDaily();
-        if (label) { label.textContent = daily ? DAILY_LOADING_LABEL_2 : LOADING_LABEL_2; label.classList.remove('is-switching'); }
-        if (sub) { sub.textContent = daily ? DAILY_LOADING_SUB_2 : LOADING_SUB_2; sub.classList.remove('is-switching'); }
+        var match = isLoadingMatch();
+        if (label) { label.textContent = match ? MATCH_LOADING_LABEL_2 : daily ? DAILY_LOADING_LABEL_2 : LOADING_LABEL_2; label.classList.remove('is-switching'); }
+        if (sub) { sub.textContent = match ? MATCH_LOADING_SUB_2 : daily ? DAILY_LOADING_SUB_2 : LOADING_SUB_2; sub.classList.remove('is-switching'); }
       }, 340));
     }, delayMs));
   }
@@ -6801,7 +7097,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
       scrollUnroll.classList.add('open');
       resultView.classList.add('reveal');
       // GA4: 두루마리 결과가 펼쳐진 횟수 (모드 이름만 — 개인정보 없음)
-      gaTrack('fortune_result_view', { fortune_mode: (lastFortune && lastFortune.mode === 'daily') ? 'daily' : 'year' });
+      gaTrack('fortune_result_view', { fortune_mode: lastFortune ? lastFortune.mode : 'year' });
       fortuneRevealAt = performance.now();
       fortuneRevealAfterBellMs = bellDiag.endedAt ? Math.round(fortuneRevealAt - bellDiag.endedAt) : null;
       bellDiag.fortuneRevealAt = Math.round(fortuneRevealAt);
@@ -6861,13 +7157,14 @@ body[data-scene="4"] #embers{ opacity:.4; }
     scenes[4].scrollTop = 0;
     resultArea.scrollTop = 0;
     var sc = $('#scrollUnroll .scroll-clip'); if (sc) sc.scrollTop = 0;
-    if (fdata.mode === 'daily') setLoadingCopy(DAILY_LOADING_LABEL_1, DAILY_LOADING_SUB_1);
+    if (fdata.mode === 'match') setLoadingCopy(MATCH_LOADING_LABEL_1, MATCH_LOADING_SUB_1);
+    else if (fdata.mode === 'daily') setLoadingCopy(DAILY_LOADING_LABEL_1, DAILY_LOADING_SUB_1);
     else setLoadingCopy(LOADING_LABEL_1, LOADING_SUB_1);
 
     // API 키(localStorage) 또는 중계 서버가 연결돼 있으면 샘플 점사를 먼저 띄워 두고,
     // Gemini 맞춤 운세가 도착하는 대로 매끄럽게 덮어씁니다. (실패·미연결 시 샘플 그대로)
     // ☀️ 오늘의 점사는 날짜별 일진·상성 계산이 근거이므로 Gemini 맞춤 운세 없이 그대로 둡니다.
-    if (isGeminiReady() && fdata.mode !== 'daily') {
+    if (isGeminiReady() && fdata.mode !== 'daily' && fdata.mode !== 'match') {
       fetchGeminiFortune(lastData).then(function (gemini) {
         if (!gemini || token !== fortuneToken || currentScene !== 4) return;
         var enhanced = buildFortune(fdata, gemini);
