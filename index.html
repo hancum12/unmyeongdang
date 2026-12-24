@@ -742,6 +742,47 @@ body[data-scene="4"] #embers{ opacity:.4; }
   color:rgba(236,214,166,.66); text-shadow:0 1px 6px rgba(0,0,0,.8);
   animation:hintPulse 2.6s ease-in-out infinite;
 }
+/* 동자 질문 선택 — 법당에서 묻고 싶은 것 하나 고르기 (안 골라도 진행 가능) */
+.question-panel{
+  width:min(92vw,520px); pointer-events:auto;
+  padding:10px 12px 12px; text-align:center;
+  background:linear-gradient(180deg, rgba(34,18,11,.88), rgba(16,8,5,.9));
+  border:1px solid rgba(216,178,92,.5); border-radius:6px;
+  box-shadow:0 12px 28px rgba(0,0,0,.55), inset 0 0 24px rgba(150,80,30,.16);
+  animation:dialogueIn .6s cubic-bezier(.2,.8,.25,1) both;
+}
+.question-title{
+  margin:0 0 9px; font-family:var(--font-serif); font-weight:700;
+  font-size:clamp(15px,4vw,17px); letter-spacing:.04em; color:#f4e4c0;
+  text-shadow:0 1px 5px rgba(0,0,0,.75);
+}
+.question-title span{ font-size:.78em; font-weight:400; color:rgba(236,214,166,.72); }
+.question-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.question-btn{
+  min-height:58px; padding:7px 2px 6px; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  font-family:var(--font-brush); font-size:clamp(20px,5.4vw,24px); line-height:1.15;
+  color:#f6e5b8; background:linear-gradient(180deg, rgba(90,52,26,.55), rgba(52,28,14,.65));
+  border:1px solid rgba(216,178,92,.55); border-radius:6px;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.question-btn i{
+  font-style:normal; font-family:var(--font-serif); font-size:12px; line-height:1;
+  color:rgba(233,201,124,.85); letter-spacing:.1em;
+}
+.question-btn:active{ transform:scale(.97); }
+.question-btn.selected{
+  color:#fff3d6;
+  background:linear-gradient(180deg,#a3241a,#6d140e);
+  border-color:var(--gold-bright);
+  box-shadow:0 0 0 2px rgba(244,220,145,.55), 0 6px 16px rgba(0,0,0,.5);
+}
+.question-btn.selected i{ color:#ffe9ad; }
+/* 결과 화면 — 고른 질문에 대한 동자 풀이 */
+.question-answer{ padding:clamp(13px,3vw,20px) 0; border-top:1px dashed rgba(130,90,40,.42); }
+.question-answer[hidden]{ display:none; }
+.question-answer .section-text{ margin:0; }
 
 /* =========================================================
    SCENE 3 — 한지 날아와 펼쳐지는 사주 입력
@@ -1958,6 +1999,15 @@ body[data-scene="4"] #embers{ opacity:.4; }
       <p class="today-greeting" id="todayGreeting"></p>
     </div>
     <div class="dialogue-area">
+      <div class="question-panel" id="questionPanel" role="group" aria-label="동자에게 묻고 싶은 것 고르기">
+        <p class="question-title">동자에게 묻고 싶은 것은? <span>안 골라도 괜찮아요</span></p>
+        <div class="question-grid">
+          <button type="button" class="question-btn" data-question="돈" aria-pressed="false"><i aria-hidden="true">財</i>돈</button>
+          <button type="button" class="question-btn" data-question="연애" aria-pressed="false"><i aria-hidden="true">緣</i>연애</button>
+          <button type="button" class="question-btn" data-question="일" aria-pressed="false"><i aria-hidden="true">業</i>일</button>
+          <button type="button" class="question-btn" data-question="건강" aria-pressed="false"><i aria-hidden="true">健</i>건강</button>
+        </div>
+      </div>
       <div id="dialogueBox" class="dialogue" role="button" tabindex="0" aria-label="동자의 대화. 누르면 다음으로 넘어가요." data-typing="false" data-line="0">
         <span class="dialogue-name"><i>童</i>댕기 동자</span>
         <span class="dialogue-seal" aria-hidden="true">占</span>
@@ -2266,6 +2316,13 @@ body[data-scene="4"] #embers{ opacity:.4; }
                 <p><strong>동자의 한마디</strong><span id="resQuote"></span></p>
               </div>
 
+              <section class="question-answer ink-item" id="questionAnswer" style="--delay:1.94s" aria-label="고른 질문에 대한 동자 풀이" hidden>
+                <div class="section-head">
+                  <h3 class="section-title"><span class="section-seal" aria-hidden="true">問</span><span id="questionAnswerTitle"></span></h3>
+                </div>
+                <p class="section-text" id="questionAnswerText"></p>
+              </section>
+
               <!-- 동자님께 더 물어보기 (티키타카 대화창 · Gemini API 키 연결) -->
               <section class="tiktaka ink-item" id="tiktakaSection" style="--delay:1.98s" aria-label="동자님께 더 물어보기">
                 <div class="tiktaka-head">
@@ -2485,6 +2542,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   var dailyEls = [$('#dailyAudio0'), $('#dailyAudio1'), $('#dailyAudio2'), $('#dailyAudio3'), $('#dailyAudio4')];
   var readingMode = 'year';   // 'year' = 🎍 신년 운세(기존) · 'daily' = ☀️ 오늘의 점사(날짜별 일진·상성 계산)
   var lastFortune = null;     // renderFortune 에서 채움 (var 호이스팅으로 위쪽 함수에서도 참조 가능)
+  var selectedQuestion = '';  // 법당 동자 질문 선택: ''(안 고름·소원) · 돈 · 연애 · 일 · 건강
   var SFX_VOLUME = { doorOpenSound: 0.95, bellSound: 1.0, footsteps: 0.9 };
   var SUMMARY_VOLUME = 1.0;
   var BELL_GAIN = 0.48;           // Web Audio 방울 버퍼 재생 게인 — 기존 1.0 대비 약 50% 추가 감소(약 -6.4dB)
@@ -3426,9 +3484,29 @@ body[data-scene="4"] #embers{ opacity:.4; }
     stopAllNarration();   // 법당을 떠나면 대사 나레이션도 정지
   }
 
+  /* 동자 질문 선택 — 고르면 부적 종류·결과 풀이에 실리고, 안 골라도 그대로 진행됩니다. */
+  function setQuestion(q) {
+    selectedQuestion = q || '';
+    $$('.question-btn').forEach(function (b) {
+      var on = b.getAttribute('data-question') === selectedQuestion;
+      b.classList.toggle('selected', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    return selectedQuestion;
+  }
+  function resetQuestion() { return setQuestion(''); }
+  $$('.question-btn').forEach(function (b) {
+    b.addEventListener('click', function (ev) {
+      ev.stopPropagation();   // 질문 버튼을 눌러도 대화가 넘어가지 않게
+      var q = b.getAttribute('data-question');
+      setQuestion(selectedQuestion === q ? '' : q);   // 같은 것을 다시 누르면 선택 해제
+    });
+  });
+
   scene2.addEventListener('click', function () { advanceDialogue(); });
   document.addEventListener('keydown', function (ev) {
     if (currentScene !== 2) return;
+    if (ev.target && ev.target.closest && ev.target.closest('.question-btn')) return; // 버튼 키 조작은 버튼에 맡김
     if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
       ev.preventDefault();
       advanceDialogue();
@@ -5867,6 +5945,9 @@ body[data-scene="4"] #embers{ opacity:.4; }
   }
 
   function renderFortune(f) {
+    // 법당에서 고른 질문을 결과에 실어 부적 종류 선택(talismanType)과 이어 줍니다.
+    f.question = selectedQuestion || f.question || '';
+    f.topic = f.question;
     lastFortune = f;
     var isDaily = (f.mode === 'daily');
     if (scenes[4]) scenes[4].classList.toggle('mode-daily', isDaily);
@@ -5948,6 +6029,36 @@ body[data-scene="4"] #embers{ opacity:.4; }
     if (!isDaily) renderSamjae(f);
     // 問 빠른 질문 칩도 모드에 맞게
     updateChatChips(isDaily);
+    renderQuestionAnswer(f);
+  }
+
+  /* 고른 질문에 맞는 짧은 풀이 — 기존 결과 문장을 활용해 결정적으로 만듭니다. */
+  function renderQuestionAnswer(f) {
+    var box = $('#questionAnswer');
+    if (!box) return;
+    var q = f.question || '';
+    if (!q) { box.hidden = true; return; }
+    var period = (f.mode === 'daily') ? '오늘' : '올해';
+    var luckLine = '행운의 색 ' + f.luckColor.name + '와 숫자 ' + f.luckNumber + ', ' + f.luckDir + ' 기운을 곁에 두면 한결 순해진다네.';
+    var text = '';
+    if (q === '돈') {
+      text = '돈을 물었으니 재물 기운부터 보게. ' + firstSentence(f.wealth) +
+        ' ' + period + ' 열쇠말 「' + f.keyword + '」를 지갑에 새겨 두고, ' + luckLine;
+    } else if (q === '연애') {
+      text = '연애를 물었으니 인연의 실부터 보게. ' + firstSentence(f.health) +
+        ' ' + period + ' 열쇠말 「' + f.keyword + '」처럼 마음을 열면, ' + luckLine;
+    } else if (q === '일') {
+      text = '일을 물었으니 직업 기운부터 보게. ' + firstSentence(f.wealth) +
+        ' ' + period + ' 열쇠말 「' + f.keyword + '」를 책상 앞에 붙여 두고, ' + luckLine;
+    } else if (q === '건강') {
+      text = '건강을 물었으니 몸의 기운부터 보게. ' + firstSentence(f.health) +
+        ' ' + period + ' 열쇠말 「' + f.keyword + '」를 마음에 새기고, ' + luckLine;
+    } else {
+      box.hidden = true; return;
+    }
+    $('#questionAnswerTitle').textContent = '동자에게 물은 것 · ' + q;
+    $('#questionAnswerText').textContent = text;
+    box.hidden = false;
   }
 
   /* ---------- 삼재 안내 렌더 (댕기 동자 말투) ---------- */
@@ -6573,6 +6684,9 @@ body[data-scene="4"] #embers{ opacity:.4; }
       };
     },
     lastFortune: function () { return lastFortune; },
+    getQuestion: function () { return selectedQuestion; },
+    setQuestion: setQuestion,
+    talismanTypeFor: function (f) { return talismanType(f || lastFortune || {}); },
     fetchGeminiFortune: fetchGeminiFortune,
     generateFortuneReadingAsync: generateFortuneReadingAsync,
     geminiConfig: function () { return { proxyUrl: GEMINI_PROXY_URL, model: GEMINI_MODEL, keyStorage: GEMINI_KEY_STORAGE }; },
@@ -6770,6 +6884,7 @@ body[data-scene="4"] #embers{ opacity:.4; }
   $('#cardShareBtn').addEventListener('click', shareTalismanCard);
   $('#cardSaveBtn').addEventListener('click', saveTalismanCard);
   $('#restartBtn').addEventListener('click', function () {
+    resetQuestion();   // 다른 사람 운세를 볼 때는 질문 선택도 처음부터
     clearStamp();
     stopAllNarration();
     stopSummary();
